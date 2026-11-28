@@ -193,6 +193,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get watchList => 'قائمة المشاهدة';
 
   @override
+  String get wishList => 'قائمة الرغبات';
+
+  @override
   String get history => 'السجل';
 
   @override

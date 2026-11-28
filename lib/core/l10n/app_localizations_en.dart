@@ -191,6 +191,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get watchList => 'Watch List';
 
   @override
+  String get wishList => 'Wish List';
+
+  @override
   String get history => 'History';
 
   @override

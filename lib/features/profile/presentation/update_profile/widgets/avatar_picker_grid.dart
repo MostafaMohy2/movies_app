@@ -19,7 +19,7 @@ class AvatarPickerGrid extends StatelessWidget {
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(24.r),
       ),
       child: GridView.builder(
         shrinkWrap: true,
@@ -40,7 +40,7 @@ class AvatarPickerGrid extends StatelessWidget {
               padding: EdgeInsetsDirectional.all(8.r),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? AppColors.primary.withValues(alpha: 0.45)
+                    ? AppColors.primary.withValues(alpha: 0.7)
                     : AppColors.transparent,
                 borderRadius: BorderRadius.circular(18.r),
                 border: Border.all(

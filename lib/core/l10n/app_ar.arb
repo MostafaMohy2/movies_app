@@ -60,6 +60,7 @@
   "phoneCantBeEmpty": "لا يمكن أن يكون رقم الهاتف فارغاً",
   "phoneIsInInvalidFormat": "يرجى إدخال رقم هاتف صالح",
   "watchList": "قائمة المشاهدة",
+  "wishList": "قائمة الرغبات",
   "history": "السجل",
   "editProfile": "تعديل الملف الشخصي",
   "exit": "خروج",

@@ -452,11 +452,17 @@ abstract class AppLocalizations {
   /// **'Please enter a valid phone number'**
   String get phoneIsInInvalidFormat;
 
-  /// Watch List tab and counter label
+  /// Watch List tab label
   ///
   /// In en, this message translates to:
   /// **'Watch List'**
   String get watchList;
+
+  /// Wish List counter label
+  ///
+  /// In en, this message translates to:
+  /// **'Wish List'**
+  String get wishList;
 
   /// History tab and counter label
   ///

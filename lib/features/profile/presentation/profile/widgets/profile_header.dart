@@ -28,8 +28,8 @@ class ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.surface.withValues(alpha: 0.45),
-      padding: EdgeInsetsDirectional.fromSTEB(20.w, 16.h, 20.w, 16.h),
+      color: AppColors.surface.withValues(alpha: 0.65),
+      padding: EdgeInsetsDirectional.fromSTEB(20.w, 18.h, 20.w, 16.h),
       child: Column(
         children: [
           Row(
@@ -42,7 +42,7 @@ class ProfileHeader extends StatelessWidget {
                   children: [
                     _StatCounter(
                       count: watchListCount,
-                      label: context.locale.watchList,
+                      label: context.locale.wishList,
                     ),
                     _StatCounter(
                       count: historyCount,
@@ -53,14 +53,14 @@ class ProfileHeader extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 22.h),
           Row(
             children: [
               Expanded(
                 flex: 2,
                 child: AppButton(
                   label: context.locale.editProfile,
-                  height: 48.h,
+                  height: 52.h,
                   onPressed: onEditProfile,
                 ),
               ),
@@ -69,14 +69,14 @@ class ProfileHeader extends StatelessWidget {
                 flex: 1,
                 child: AppButton(
                   label: context.locale.exit,
-                  height: 48.h,
+                  height: 52.h,
                   backgroundColor: AppColors.red,
                   foregroundColor: AppColors.white,
                   isLoading: isSigningOut,
-                  leading: Icon(
-                    Icons.logout_rounded,
+                  trailing: Icon(
+                    Icons.exit_to_app_rounded,
                     color: AppColors.white,
-                    size: 18.r,
+                    size: 20.r,
                   ),
                   onPressed: onSignOut,
                 ),
@@ -100,18 +100,21 @@ class _AvatarAndName extends StatelessWidget {
     return Column(
       children: [
         CircleAvatar(
-          radius: 44.r,
+          radius: 48.r,
           backgroundColor: AppColors.surface,
           backgroundImage: AssetImage(avatarAsset),
         ),
-        SizedBox(height: 10.h),
+        SizedBox(height: 12.h),
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 110.w),
+          constraints: BoxConstraints(maxWidth: 120.w),
           child: Text(
             name.isEmpty ? '...' : name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.titleMedium,
+            textAlign: TextAlign.center,
+            style: AppTypography.titleLarge.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ],
@@ -129,13 +132,17 @@ class _StatCounter extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text('$count', style: AppTypography.headingLarge),
-        SizedBox(height: 6.h),
+        Text(
+          '$count',
+          style: AppTypography.headingLarge.copyWith(
+            fontSize: 34.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        SizedBox(height: 8.h),
         Text(
           label,
-          style: AppTypography.titleMedium.copyWith(
-            fontWeight: FontWeight.w500,
-          ),
+          style: AppTypography.titleLarge.copyWith(fontWeight: FontWeight.w700),
         ),
       ],
     );

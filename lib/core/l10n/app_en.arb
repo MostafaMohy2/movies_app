@@ -238,7 +238,11 @@
   },
   "watchList": "Watch List",
   "@watchList": {
-    "description": "Watch List tab and counter label"
+    "description": "Watch List tab label"
+  },
+  "wishList": "Wish List",
+  "@wishList": {
+    "description": "Wish List counter label"
   },
   "history": "History",
   "@history": {

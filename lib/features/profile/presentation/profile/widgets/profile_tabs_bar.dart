@@ -18,12 +18,12 @@ class ProfileTabsBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.surface.withValues(alpha: 0.45),
+      color: AppColors.surface.withValues(alpha: 0.65),
       child: Row(
         children: [
           Expanded(
             child: _TabButton(
-              icon: Icons.list_rounded,
+              icon: Icons.format_list_bulleted_rounded,
               label: context.locale.watchList,
               isSelected: selectedTab == ProfileTab.watchList,
               onTap: () => onTabSelected(ProfileTab.watchList),
@@ -64,11 +64,11 @@ class _TabButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(height: 10.h),
-          Icon(icon, color: AppColors.primary, size: 28.r),
+          Icon(icon, color: AppColors.primary, size: 30.r),
           SizedBox(height: 6.h),
           Text(
             label,
-            style: AppTypography.bodyLarge.copyWith(
+            style: AppTypography.titleMedium.copyWith(
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
             ),
           ),

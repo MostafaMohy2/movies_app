@@ -146,26 +146,30 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
           backgroundColor: AppColors.background,
           appBar: _buildAppBar(context),
           body: SafeArea(
-            child: SingleChildScrollView(
-              padding: EdgeInsetsDirectional.symmetric(
-                horizontal: 20.w,
-                vertical: 16.h,
-              ),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    _buildAvatarHeader(context),
-                    SizedBox(height: 28.h),
-                    _buildNameField(context),
-                    SizedBox(height: 16.h),
-                    _buildPhoneField(context),
-                    SizedBox(height: 10.h),
-                    _buildResetPasswordLink(context),
-                    SizedBox(height: 24.h),
-                    _buildBottomSection(context),
-                  ],
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                padding: EdgeInsetsDirectional.symmetric(
+                  horizontal: 20.w,
+                  vertical: 12.h,
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight - 24.h,
+                  ),
+                  child: IntrinsicHeight(
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          _buildUpperSection(context),
+                          const Spacer(),
+                          SizedBox(height: 20.h),
+                          _buildBottomSection(context),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -180,10 +184,21 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
       backgroundColor: AppColors.background,
       elevation: 0,
       centerTitle: true,
-      leading: IconButton(
-        tooltip: context.locale.back,
-        icon: const Icon(Icons.arrow_back_rounded, color: AppColors.primary),
-        onPressed: () => _cubit.doAction(const NavigateBackAction()),
+      leading: BlocBuilder<UpdateProfileCubit, UpdateProfileState>(
+        buildWhen: (prev, curr) =>
+            prev.isAvatarPickerOpen != curr.isAvatarPickerOpen,
+        builder: (_, state) => AnimatedOpacity(
+          duration: const Duration(milliseconds: 200),
+          opacity: state.isAvatarPickerOpen ? 0.3 : 1.0,
+          child: IconButton(
+            tooltip: context.locale.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              color: AppColors.primary,
+            ),
+            onPressed: () => _cubit.doAction(const NavigateBackAction()),
+          ),
+        ),
       ),
       title: Text(
         context.locale.updateProfile,
@@ -192,23 +207,50 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
     );
   }
 
-  Widget _buildAvatarHeader(BuildContext context) {
+  Widget _buildUpperSection(BuildContext context) {
     return BlocBuilder<UpdateProfileCubit, UpdateProfileState>(
       buildWhen: (prev, curr) =>
+          prev.isAvatarPickerOpen != curr.isAvatarPickerOpen ||
           prev.selectedAvatarAsset != curr.selectedAvatarAsset,
-      builder: (_, state) => Column(
-        children: [
-          Text(context.locale.pickAvatar, style: AppTypography.bodyMedium),
-          SizedBox(height: 12.h),
-          GestureDetector(
-            onTap: () => _cubit.doAction(const ToggleAvatarPickerAction()),
-            child: CircleAvatar(
-              radius: 56.r,
-              backgroundColor: AppColors.surface,
-              backgroundImage: AssetImage(state.selectedAvatarAsset),
+      builder: (_, state) => GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: state.isAvatarPickerOpen
+            ? () => _cubit.doAction(const ToggleAvatarPickerAction())
+            : null,
+        child: AnimatedOpacity(
+          duration: const Duration(milliseconds: 200),
+          opacity: state.isAvatarPickerOpen ? 0.3 : 1.0,
+          child: AbsorbPointer(
+            absorbing: state.isAvatarPickerOpen,
+            child: Column(
+              children: [
+                Text(
+                  context.locale.pickAvatar,
+                  style: AppTypography.bodyMedium.copyWith(
+                    color: AppColors.primary,
+                    fontSize: 13.sp,
+                  ),
+                ),
+                SizedBox(height: 16.h),
+                GestureDetector(
+                  onTap: () =>
+                      _cubit.doAction(const ToggleAvatarPickerAction()),
+                  child: CircleAvatar(
+                    radius: 68.r,
+                    backgroundColor: AppColors.surface,
+                    backgroundImage: AssetImage(state.selectedAvatarAsset),
+                  ),
+                ),
+                SizedBox(height: 28.h),
+                _buildNameField(context),
+                SizedBox(height: 16.h),
+                _buildPhoneField(context),
+                SizedBox(height: 12.h),
+                _buildResetPasswordLink(context),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -238,11 +280,16 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: TextButton(
+        style: TextButton.styleFrom(
+          padding: EdgeInsets.zero,
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
         onPressed: () => _cubit.doAction(const SendResetPasswordAction()),
         child: Text(
           context.locale.resetPassword,
           style: AppTypography.titleMedium.copyWith(
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w400,
           ),
         ),
       ),

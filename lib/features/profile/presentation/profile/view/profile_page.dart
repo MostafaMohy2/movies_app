@@ -6,6 +6,7 @@ import 'package:movies_app/core/routing/routes.dart';
 import 'package:movies_app/core/theme/app_colors.dart';
 import 'package:movies_app/core/utils/build_context_extensions.dart';
 import '../../../domain/entities/user_profile_entity.dart';
+import '../widgets/profile_bottom_nav_bar.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_movies_grid.dart';
 import '../widgets/profile_tabs_bar.dart';
@@ -61,6 +62,7 @@ class _ProfilePageState extends State<ProfilePage> {
       value: _cubit,
       child: Scaffold(
         backgroundColor: AppColors.background,
+        bottomNavigationBar: const ProfileBottomNavBar(),
         body: SafeArea(
           child: Column(
             children: [
