@@ -128,5 +128,22 @@ void main() {
       expect(nav, isA<ShowProfileErrorToast>());
       expect((nav as ShowProfileErrorToast).errorMessage, 'Sign out failed');
     });
+
+    test(
+      'applyUpdatedProfileAction instantly reflects new avatar without network call',
+      () async {
+        final newAvatar = kProfileAvatarAssets[3];
+        final updatedProfile = tProfile.copyWith(
+          name: 'Updated Name',
+          avatarAsset: newAvatar,
+        );
+
+        await cubit.doAction(ApplyUpdatedProfileAction(updatedProfile));
+
+        expect(cubit.state.profileResource.isSuccess, isTrue);
+        expect(cubit.state.profileResource.data?.avatarAsset, newAvatar);
+        expect(cubit.state.profileResource.data?.name, 'Updated Name');
+      },
+    );
   });
 }

@@ -32,6 +32,8 @@ class ProfileCubit
         await _loadAll();
       case SelectProfileTabAction(:final tab):
         emit(state.copyWith(selectedTab: tab));
+      case ApplyUpdatedProfileAction(:final profile):
+        emit(state.copyWith(profileResource: Resources.success(data: profile)));
       case NavigateToEditProfileAction():
         emitNavigation(
           NavigateToUpdateProfileScreen(state.profileResource.data),

@@ -10,6 +10,13 @@ const List<String> kProfileAvatarAssets = [
   'assets/images/Component 11 \u2013 10.png',
 ];
 
+String resolveProfileAvatarAsset(String? candidate) {
+  if (candidate != null && kProfileAvatarAssets.contains(candidate)) {
+    return candidate;
+  }
+  return kProfileAvatarAssets.first;
+}
+
 class UserProfileEntity {
   final String uid;
   final String name;

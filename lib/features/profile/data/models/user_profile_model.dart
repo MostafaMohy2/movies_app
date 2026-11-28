@@ -32,10 +32,9 @@ class UserProfileModel {
       resolvedAvatar = kProfileAvatarAssets[avatarIndex];
     }
     if (resolvedAvatar.isEmpty) {
-      resolvedAvatar = fallbackAvatar.isNotEmpty
-          ? fallbackAvatar
-          : kProfileAvatarAssets.first;
+      resolvedAvatar = fallbackAvatar;
     }
+    resolvedAvatar = resolveProfileAvatarAsset(resolvedAvatar);
     return UserProfileModel(
       uid: (map['uid'] as String?) ?? fallbackUid,
       name: (map['name'] as String?) ?? fallbackName,

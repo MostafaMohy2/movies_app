@@ -80,6 +80,89 @@ void main() {
     );
 
     test(
+      'initUpdateProfileAction pre-selects the correct avatar from entity',
+      () async {
+        final customAvatar = kProfileAvatarAssets[3];
+        final profileWithAvatar = tProfile.copyWith(avatarAsset: customAvatar);
+
+        await cubit.doAction(InitUpdateProfileAction(profileWithAvatar));
+
+        expect(cubit.state.selectedAvatarAsset, customAvatar);
+      },
+    );
+
+    test(
+      'selectUpdateAvatarAction does not close avatar picker automatically',
+      () async {
+        await cubit.doAction(const ToggleAvatarPickerAction());
+        expect(cubit.state.isAvatarPickerOpen, isTrue);
+
+        await cubit.doAction(SelectUpdateAvatarAction(kProfileAvatarAssets[1]));
+
+        // picker stays open until user explicitly toggles it again
+        expect(cubit.state.isAvatarPickerOpen, isTrue);
+        expect(cubit.state.selectedAvatarAsset, kProfileAvatarAssets[1]);
+      },
+    );
+
+    test(
+      'submitUpdateProfileAction persists selectedAvatarAsset in params',
+      () async {
+        final chosenAvatar = kProfileAvatarAssets[4];
+        await cubit.doAction(InitUpdateProfileAction(tProfile));
+        await cubit.doAction(SelectUpdateAvatarAction(chosenAvatar));
+
+        final updated = tProfile.copyWith(avatarAsset: chosenAvatar);
+        UpdateUserProfileParams? capturedParams;
+        when(() => mockUpdateProfile(any())).thenAnswer((invocation) async {
+          capturedParams =
+              invocation.positionalArguments.first as UpdateUserProfileParams;
+          return Success(updated);
+        });
+
+        await cubit.doAction(
+          const SubmitUpdateProfileAction(
+            name: 'John Safwat',
+            phone: '01200000000',
+          ),
+        );
+
+        expect(capturedParams?.avatarAsset, chosenAvatar);
+        expect(cubit.state.selectedAvatarAsset, chosenAvatar);
+      },
+    );
+
+    test(
+      'submitUpdateProfileAction success reflects updated avatar in navigation result',
+      () async {
+        final chosenAvatar = kProfileAvatarAssets[5];
+        final updated = tProfile.copyWith(avatarAsset: chosenAvatar);
+
+        await cubit.doAction(InitUpdateProfileAction(tProfile));
+        await cubit.doAction(SelectUpdateAvatarAction(chosenAvatar));
+
+        when(
+          () => mockUpdateProfile(any()),
+        ).thenAnswer((_) async => Success(updated));
+
+        final navFuture = cubit.navigation.first;
+        await cubit.doAction(
+          const SubmitUpdateProfileAction(
+            name: 'John Safwat',
+            phone: '01200000000',
+          ),
+        );
+
+        final nav = await navFuture;
+        expect(nav, isA<NavigateBackWithProfileResult>());
+        expect(
+          (nav as NavigateBackWithProfileResult).updatedProfile.avatarAsset,
+          chosenAvatar,
+        );
+      },
+    );
+
+    test(
       'submitUpdateProfileAction success emits NavigateBackWithProfileResult',
       () async {
         final updated = tProfile.copyWith(name: 'Updated Name');

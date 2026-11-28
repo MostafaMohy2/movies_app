@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:injectable/injectable.dart';
+import '../../domain/entities/user_profile_entity.dart';
 import '../models/profile_movie_model.dart';
 import '../models/user_profile_model.dart';
 
@@ -81,14 +82,15 @@ class ProfileFirebaseDataSourceImpl implements ProfileRemoteDataSource {
     required String avatarAsset,
   }) async {
     final user = _currentUser;
+    final resolvedAvatar = resolveProfileAvatarAsset(avatarAsset);
     await user.updateDisplayName(name);
-    await user.updatePhotoURL(avatarAsset);
+    await user.updatePhotoURL(resolvedAvatar);
     final updated = UserProfileModel(
       uid: user.uid,
       name: name,
       email: user.email ?? '',
       phone: phone,
-      avatarAsset: avatarAsset,
+      avatarAsset: resolvedAvatar,
     );
     await _userDoc(user.uid).set(updated.toMap(), SetOptions(merge: true));
     return updated;

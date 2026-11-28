@@ -12,7 +12,6 @@ class AppRouter {
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
-      case Routes.initial:
       case Routes.login:
         return MaterialPageRoute(
           builder: (_) => const LoginPage(),
@@ -28,6 +27,7 @@ class AppRouter {
           builder: (_) => const ForgotPasswordPage(),
           settings: settings,
         );
+      case Routes.initial:
       case Routes.profile:
         return MaterialPageRoute(
           builder: (_) => const ProfilePage(),

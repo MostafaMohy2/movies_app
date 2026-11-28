@@ -57,7 +57,7 @@ class UpdateProfileCubit
           name: p.name,
           phone: p.phone,
           email: p.email,
-          selectedAvatarAsset: p.avatarAsset,
+          selectedAvatarAsset: resolveProfileAvatarAsset(p.avatarAsset),
         ),
       );
       return;
@@ -72,7 +72,7 @@ class UpdateProfileCubit
             name: entity.name,
             phone: entity.phone,
             email: entity.email,
-            selectedAvatarAsset: entity.avatarAsset,
+            selectedAvatarAsset: resolveProfileAvatarAsset(entity.avatarAsset),
           ),
         );
       case Failure<UserProfileEntity>(:final message):

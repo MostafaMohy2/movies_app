@@ -154,20 +154,20 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
                 ),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
-                    minHeight: constraints.maxHeight - 24.h,
+                    minHeight: (constraints.maxHeight - 24.h).clamp(
+                      0.0,
+                      double.infinity,
+                    ),
                   ),
-                  child: IntrinsicHeight(
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          _buildUpperSection(context),
-                          const Spacer(),
-                          SizedBox(height: 20.h),
-                          _buildBottomSection(context),
-                        ],
-                      ),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        _buildUpperSection(context),
+                        _buildBottomSection(context),
+                      ],
                     ),
                   ),
                 ),
@@ -238,7 +238,9 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
                   child: CircleAvatar(
                     radius: 68.r,
                     backgroundColor: AppColors.surface,
-                    backgroundImage: AssetImage(state.selectedAvatarAsset),
+                    backgroundImage: AssetImage(
+                      resolveProfileAvatarAsset(state.selectedAvatarAsset),
+                    ),
                   ),
                 ),
                 SizedBox(height: 28.h),
@@ -297,35 +299,38 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
   }
 
   Widget _buildBottomSection(BuildContext context) {
-    return BlocBuilder<UpdateProfileCubit, UpdateProfileState>(
-      builder: (ctx, state) {
-        if (state.isAvatarPickerOpen) {
-          return AvatarPickerGrid(
-            selectedAvatarAsset: state.selectedAvatarAsset,
-            onAvatarSelected: (asset) =>
-                _cubit.doAction(SelectUpdateAvatarAction(asset)),
+    return Padding(
+      padding: EdgeInsetsDirectional.only(top: 20.h),
+      child: BlocBuilder<UpdateProfileCubit, UpdateProfileState>(
+        builder: (ctx, state) {
+          if (state.isAvatarPickerOpen) {
+            return AvatarPickerGrid(
+              selectedAvatarAsset: state.selectedAvatarAsset,
+              onAvatarSelected: (asset) =>
+                  _cubit.doAction(SelectUpdateAvatarAction(asset)),
+            );
+          }
+          return Column(
+            children: [
+              AppButton(
+                label: context.locale.deleteAccount,
+                backgroundColor: AppColors.red,
+                foregroundColor: AppColors.white,
+                isLoading: state.deleteResource.isLoading,
+                isEnabled: !state.isAnyLoading,
+                onPressed: _confirmDeleteAccount,
+              ),
+              SizedBox(height: 16.h),
+              AppButton(
+                label: context.locale.updateData,
+                isLoading: state.updateResource.isLoading,
+                isEnabled: !state.isAnyLoading,
+                onPressed: _onUpdatePressed,
+              ),
+            ],
           );
-        }
-        return Column(
-          children: [
-            AppButton(
-              label: context.locale.deleteAccount,
-              backgroundColor: AppColors.red,
-              foregroundColor: AppColors.white,
-              isLoading: state.deleteResource.isLoading,
-              isEnabled: !state.isAnyLoading,
-              onPressed: _confirmDeleteAccount,
-            ),
-            SizedBox(height: 16.h),
-            AppButton(
-              label: context.locale.updateData,
-              isLoading: state.updateResource.isLoading,
-              isEnabled: !state.isAnyLoading,
-              onPressed: _onUpdatePressed,
-            ),
-          ],
-        );
-      },
+        },
+      ),
     );
   }
 }

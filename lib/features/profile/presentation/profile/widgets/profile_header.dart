@@ -40,13 +40,17 @@ class ProfileHeader extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    _StatCounter(
-                      count: watchListCount,
-                      label: context.locale.wishList,
+                    Expanded(
+                      child: _StatCounter(
+                        count: watchListCount,
+                        label: context.locale.wishList,
+                      ),
                     ),
-                    _StatCounter(
-                      count: historyCount,
-                      label: context.locale.history,
+                    Expanded(
+                      child: _StatCounter(
+                        count: historyCount,
+                        label: context.locale.history,
+                      ),
                     ),
                   ],
                 ),

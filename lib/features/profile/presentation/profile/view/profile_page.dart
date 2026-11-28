@@ -40,7 +40,7 @@ class _ProfilePageState extends State<ProfilePage> {
           arguments: profile,
         );
         if (updated is UserProfileEntity && mounted) {
-          _cubit.doAction(const LoadProfileDataAction());
+          _cubit.doAction(ApplyUpdatedProfileAction(updated));
         }
       case NavigateToLoginScreen():
         Navigator.pushNamedAndRemoveUntil(context, Routes.login, (_) => false);
@@ -97,7 +97,7 @@ class _ProfilePageState extends State<ProfilePage> {
     final profile = state.profileResource.data;
     return ProfileHeader(
       name: profile?.name ?? '',
-      avatarAsset: profile?.avatarAsset ?? kProfileAvatarAssets.first,
+      avatarAsset: resolveProfileAvatarAsset(profile?.avatarAsset),
       watchListCount: state.watchListResource.data?.length ?? 0,
       historyCount: state.historyResource.data?.length ?? 0,
       isSigningOut: state.signOutResource.isLoading,

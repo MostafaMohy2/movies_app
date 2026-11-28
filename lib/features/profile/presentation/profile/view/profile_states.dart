@@ -48,6 +48,12 @@ class SelectProfileTabAction extends ProfileAction {
   const SelectProfileTabAction(this.tab);
 }
 
+class ApplyUpdatedProfileAction extends ProfileAction {
+  final UserProfileEntity profile;
+
+  const ApplyUpdatedProfileAction(this.profile);
+}
+
 class NavigateToEditProfileAction extends ProfileAction {
   const NavigateToEditProfileAction();
 }
