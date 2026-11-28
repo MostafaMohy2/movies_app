@@ -235,5 +235,61 @@
   "phoneIsInInvalidFormat": "Please enter a valid phone number",
   "@phoneIsInInvalidFormat": {
     "description": "Validation error when phone number format is invalid"
+  },
+  "watchList": "Watch List",
+  "@watchList": {
+    "description": "Watch List tab and counter label"
+  },
+  "history": "History",
+  "@history": {
+    "description": "History tab and counter label"
+  },
+  "editProfile": "Edit Profile",
+  "@editProfile": {
+    "description": "Edit Profile button label"
+  },
+  "exit": "Exit",
+  "@exit": {
+    "description": "Logout/Exit button label"
+  },
+  "updateProfile": "Update Profile",
+  "@updateProfile": {
+    "description": "Update Profile screen title"
+  },
+  "pickAvatar": "Pick Avatar",
+  "@pickAvatar": {
+    "description": "Label above avatar picker"
+  },
+  "resetPassword": "Reset Password",
+  "@resetPassword": {
+    "description": "Reset Password button label"
+  },
+  "deleteAccount": "Delete Account",
+  "@deleteAccount": {
+    "description": "Delete Account button label"
+  },
+  "updateData": "Update Data",
+  "@updateData": {
+    "description": "Update Data button label"
+  },
+  "deleteAccountConfirmTitle": "Delete Account",
+  "@deleteAccountConfirmTitle": {
+    "description": "Confirmation dialog title for account deletion"
+  },
+  "deleteAccountConfirmMessage": "Are you sure you want to permanently delete your account and all saved data?",
+  "@deleteAccountConfirmMessage": {
+    "description": "Confirmation dialog message for account deletion"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel action label"
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Delete action label"
+  },
+  "profileUpdated": "Profile updated successfully.",
+  "@profileUpdated": {
+    "description": "Feedback shown after updating profile"
   }
 }

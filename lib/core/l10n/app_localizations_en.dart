@@ -186,4 +186,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneIsInInvalidFormat => 'Please enter a valid phone number';
+
+  @override
+  String get watchList => 'Watch List';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get exit => 'Exit';
+
+  @override
+  String get updateProfile => 'Update Profile';
+
+  @override
+  String get pickAvatar => 'Pick Avatar';
+
+  @override
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get updateData => 'Update Data';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Delete Account';
+
+  @override
+  String get deleteAccountConfirmMessage =>
+      'Are you sure you want to permanently delete your account and all saved data?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get profileUpdated => 'Profile updated successfully.';
 }
