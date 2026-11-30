@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../features/home/presentation/screens/genre_movies_screen.dart';
+import '../../features/home/presentation/screens/home_screen.dart';
 import 'routes.dart';
 
 class AppRouter {
@@ -7,6 +9,20 @@ class AppRouter {
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case Routes.initial:
+      case Routes.home:
+        return MaterialPageRoute(
+          builder: (_) => const HomeScreen(),
+          settings: settings,
+        );
+      case Routes.genreMovies:
+        final args = settings.arguments as GenreMoviesArgs;
+        return MaterialPageRoute(
+          builder: (_) => GenreMoviesScreen(
+            genre: args.genre,
+            initialMovies: args.initialMovies,
+          ),
+          settings: settings,
+        );
       case Routes.splash:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(

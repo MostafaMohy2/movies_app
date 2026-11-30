@@ -14,7 +14,20 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:movies_app/core/di/di_module.dart' as _i384;
-import 'package:movies_app/core/network/api_service.dart' as _i995;
+import 'package:movies_app/features/home/data/data_source/home_api_client.dart'
+    as _i122;
+import 'package:movies_app/features/home/data/mapper/home_mapper.dart' as _i635;
+import 'package:movies_app/features/home/data/repo/home_repo_impl.dart'
+    as _i651;
+import 'package:movies_app/features/home/domain/repo/home_repo.dart' as _i216;
+import 'package:movies_app/features/home/domain/use_cases/get_available_now_movies_use_case.dart'
+    as _i927;
+import 'package:movies_app/features/home/domain/use_cases/get_movies_by_genre_use_case.dart'
+    as _i825;
+import 'package:movies_app/features/home/presentation/cubit/genre_movies_cubit.dart'
+    as _i1060;
+import 'package:movies_app/features/home/presentation/cubit/home_cubit.dart'
+    as _i514;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -29,8 +42,28 @@ extension GetItInjectableX on _i174.GetIt {
       () => diModule.sharedPreferences,
       preResolve: true,
     );
-    gh.lazySingleton<_i361.Dio>(() => diModule.dio);
-    gh.lazySingleton<_i995.ApiService>(() => diModule.apiService);
+    gh.factory<_i635.HomeMapper>(() => _i635.HomeMapper());
+    gh.lazySingleton<_i361.Dio>(() => diModule.provideDio());
+    gh.factory<_i122.HomeApiClient>(() => _i122.HomeApiClient(gh<_i361.Dio>()));
+    gh.factory<_i216.HomeRepo>(
+      () =>
+          _i651.HomeRepoImpl(gh<_i122.HomeApiClient>(), gh<_i635.HomeMapper>()),
+    );
+    gh.factory<_i927.GetAvailableNowMoviesUseCase>(
+      () => _i927.GetAvailableNowMoviesUseCase(gh<_i216.HomeRepo>()),
+    );
+    gh.factory<_i825.GetMoviesByGenreUseCase>(
+      () => _i825.GetMoviesByGenreUseCase(gh<_i216.HomeRepo>()),
+    );
+    gh.factory<_i514.HomeCubit>(
+      () => _i514.HomeCubit(
+        gh<_i927.GetAvailableNowMoviesUseCase>(),
+        gh<_i825.GetMoviesByGenreUseCase>(),
+      ),
+    );
+    gh.factory<_i1060.GenreMoviesCubit>(
+      () => _i1060.GenreMoviesCubit(gh<_i825.GetMoviesByGenreUseCase>()),
+    );
     return this;
   }
 }
