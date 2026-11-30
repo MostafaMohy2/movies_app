@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../features/home/presentation/screens/genre_movies_screen.dart';
-import '../../features/home/presentation/screens/home_screen.dart';
-import '../../features/movie_details/presentation/screens/movie_details_screen.dart';
-import '../entities/movie_entity.dart';
-import 'routes.dart';
+import 'package:movies_app/core/entities/movie_entity.dart';
+import 'package:movies_app/core/routing/routes.dart';
+import 'package:movies_app/features/auth/presentation/forgot_password/view/forgot_password_page.dart';
+import 'package:movies_app/features/auth/presentation/login/view/login_page.dart';
+import 'package:movies_app/features/auth/presentation/register/view/register_page.dart';
+import 'package:movies_app/features/home/presentation/screens/genre_movies_screen.dart';
+import 'package:movies_app/features/home/presentation/screens/home_screen.dart';
+import 'package:movies_app/features/movie_details/presentation/screens/movie_details_screen.dart';
+import 'package:movies_app/features/onboarding/presentation/pages/onboarding_page.dart';
 
 class AppRouter {
   const AppRouter._();
@@ -11,6 +15,12 @@ class AppRouter {
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case Routes.initial:
+      case Routes.splash:
+      case Routes.onboarding:
+        return MaterialPageRoute(
+          builder: (_) => const OnboardingPage(),
+          settings: settings,
+        );
       case Routes.home:
         return MaterialPageRoute(
           builder: (_) => const HomeScreen(),
@@ -32,17 +42,25 @@ class AppRouter {
           builder: (_) => MovieDetailsScreen(movieId: movieId),
           settings: settings,
         );
-      case Routes.splash:
+      case Routes.login:
         return MaterialPageRoute(
-          builder: (_) => const Scaffold(
-            body: Center(child: Text('Movies App Foundation Ready')),
-          ),
+          builder: (_) => const LoginPage(),
+          settings: settings,
+        );
+      case Routes.register:
+        return MaterialPageRoute(
+          builder: (_) => const RegisterPage(),
+          settings: settings,
+        );
+      case Routes.forgotPassword:
+        return MaterialPageRoute(
+          builder: (_) => const ForgotPasswordPage(),
           settings: settings,
         );
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(
-            body: Center(child: Text('No route defined for ${settings.name}')),
+            body: Center(child: Text('No route defined for: ${settings.name}')),
           ),
           settings: settings,
         );
