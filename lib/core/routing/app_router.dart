@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app/core/entities/movie_entity.dart';
 import 'package:movies_app/core/routing/routes.dart';
 import 'package:movies_app/features/auth/presentation/forgot_password/view/forgot_password_page.dart';
 import 'package:movies_app/features/auth/presentation/login/view/login_page.dart';
 import 'package:movies_app/features/auth/presentation/register/view/register_page.dart';
 import 'package:movies_app/features/home/presentation/screens/genre_movies_screen.dart';
 import 'package:movies_app/features/home/presentation/screens/home_screen.dart';
+import 'package:movies_app/features/movie_details/presentation/screens/movie_details_screen.dart';
 import 'package:movies_app/features/onboarding/presentation/pages/onboarding_page.dart';
 
 class AppRouter {
@@ -31,6 +33,13 @@ class AppRouter {
             genre: args.genre,
             initialMovies: args.initialMovies,
           ),
+          settings: settings,
+        );
+      case Routes.movieDetails:
+        final args = settings.arguments;
+        final movieId = args is MovieEntity ? args.id : args as int;
+        return MaterialPageRoute(
+          builder: (_) => MovieDetailsScreen(movieId: movieId),
           settings: settings,
         );
       case Routes.login:
