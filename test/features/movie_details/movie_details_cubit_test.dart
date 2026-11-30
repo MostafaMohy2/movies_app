@@ -72,14 +72,22 @@ void main() {
       act: (cubit) => cubit.loadMovieDetails(42),
       expect: () => [
         isA<MovieDetailsState>()
-            .having((s) => s.detailsResource.isLoading, 'details loading', isTrue)
+            .having(
+              (s) => s.detailsResource.isLoading,
+              'details loading',
+              isTrue,
+            )
             .having(
               (s) => s.suggestionsResource.isLoading,
               'suggestions loading',
               isTrue,
             ),
         isA<MovieDetailsState>()
-            .having((s) => s.detailsResource.isSuccess, 'details success', isTrue)
+            .having(
+              (s) => s.detailsResource.isSuccess,
+              'details success',
+              isTrue,
+            )
             .having((s) => s.detailsResource.data?.id, 'details id', 42)
             .having(
               (s) => s.suggestionsResource.isSuccess,
@@ -130,10 +138,8 @@ void main() {
 
     blocTest<MovieDetailsCubit, MovieDetailsState>(
       'toggleBookmark flips isBookmarked state',
-      build: () => MovieDetailsCubit(
-        getMovieDetailsUseCase,
-        getMovieSuggestionsUseCase,
-      ),
+      build: () =>
+          MovieDetailsCubit(getMovieDetailsUseCase, getMovieSuggestionsUseCase),
       act: (cubit) => cubit.toggleBookmark(),
       expect: () => [
         isA<MovieDetailsState>().having(

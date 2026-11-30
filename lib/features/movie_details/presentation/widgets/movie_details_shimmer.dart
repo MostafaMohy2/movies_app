@@ -66,35 +66,29 @@ class _MovieDetailsShimmerState extends State<MovieDetailsShimmer>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _box(
-                  width: double.infinity,
-                  height: 50.h,
-                  borderRadius: 14.r,
-                ),
+                _box(width: double.infinity, height: 50.h, borderRadius: 14.r),
                 SizedBox(height: 16.h),
                 Row(
                   children: [
-                    Expanded(child: _box(height: 44.h, borderRadius: 16.r)),
+                    Expanded(
+                      child: _box(height: 44.h, borderRadius: 16.r),
+                    ),
                     SizedBox(width: 12.w),
-                    Expanded(child: _box(height: 44.h, borderRadius: 16.r)),
+                    Expanded(
+                      child: _box(height: 44.h, borderRadius: 16.r),
+                    ),
                     SizedBox(width: 12.w),
-                    Expanded(child: _box(height: 44.h, borderRadius: 16.r)),
+                    Expanded(
+                      child: _box(height: 44.h, borderRadius: 16.r),
+                    ),
                   ],
                 ),
                 SizedBox(height: 24.h),
                 _box(width: 130.w, height: 22.h, borderRadius: 6.r),
                 SizedBox(height: 12.h),
-                _box(
-                  width: double.infinity,
-                  height: 150.h,
-                  borderRadius: 16.r,
-                ),
+                _box(width: double.infinity, height: 150.h, borderRadius: 16.r),
                 SizedBox(height: 12.h),
-                _box(
-                  width: double.infinity,
-                  height: 150.h,
-                  borderRadius: 16.r,
-                ),
+                _box(width: double.infinity, height: 150.h, borderRadius: 16.r),
               ],
             ),
           ),
