@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../features/browse/presentation/pages/browse_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
+import '../../features/search/presentation/pages/search_page.dart';
 import 'routes.dart';
 
 class AppRouter {
@@ -16,6 +17,8 @@ class AppRouter {
           builder: (_) => const OnboardingPage(),
           settings: settings,
         );
+      case Routes.search:
+        return MaterialPageRoute(builder: (_) => const SearchPage(), settings: settings);
       case Routes.browse:
         return MaterialPageRoute(
           builder: (_) => const BrowsePage(),
@@ -31,3 +34,4 @@ class AppRouter {
     }
   }
 }
+

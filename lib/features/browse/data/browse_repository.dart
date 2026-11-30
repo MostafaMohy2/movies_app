@@ -8,10 +8,18 @@ class BrowseRepository {
       'https://movies-api.accel.li/api/v2/list_movies.json';
 
   Future<ApiResult<List<MovieEntity>>> discoverMovies(String genre, int page) {
+    return _listMovies({'genre': genre, 'page': page});
+  }
+
+  Future<ApiResult<List<MovieEntity>>> searchMovies(String query, int page) {
+    return _listMovies({'query_term': query, 'page': page});
+  }
+
+  Future<ApiResult<List<MovieEntity>>> _listMovies(Map<String, dynamic> parameters) {
     return safeCall(() async {
       final response = await DioClient.client.get<Map<String, dynamic>>(
         _listMoviesUrl,
-        queryParameters: {'genre': genre, 'page': page},
+        queryParameters: parameters,
       );
       final body = response.data;
       if (body?['status'] != 'ok') {
@@ -32,3 +40,4 @@ class BrowseRepository {
     });
   }
 }
+

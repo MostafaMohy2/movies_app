@@ -14,7 +14,7 @@ void main() async {
   final hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
   runApp(
     MoviesApp(
-      initialRoute: hasSeenOnboarding ? Routes.browse : Routes.onboarding,
+      initialRoute: hasSeenOnboarding ? Routes.search : Routes.onboarding,
     ),
   );
 }

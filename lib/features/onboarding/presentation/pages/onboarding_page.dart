@@ -172,7 +172,7 @@ class _OnboardingViewState extends State<_OnboardingView> {
                                     if (!context.mounted) return;
                                     Navigator.of(
                                       context,
-                                    ).pushReplacementNamed(Routes.browse);
+                                    ).pushReplacementNamed(Routes.search);
                                   } else {
                                     _moveTo(pageIndex + 1);
                                   }
