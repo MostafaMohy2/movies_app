@@ -14,7 +14,7 @@ void main() async {
   final hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
   runApp(
     MoviesApp(
-      initialRoute: hasSeenOnboarding ? Routes.login : Routes.onboarding,
+      initialRoute: hasSeenOnboarding ? Routes.browse : Routes.onboarding,
     ),
   );
 }
@@ -46,3 +46,4 @@ class MoviesApp extends StatelessWidget {
     );
   }
 }
+

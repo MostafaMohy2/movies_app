@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/browse/presentation/pages/browse_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import 'routes.dart';
 
@@ -13,6 +14,11 @@ class AppRouter {
       case Routes.onboarding:
         return MaterialPageRoute(
           builder: (_) => const OnboardingPage(),
+          settings: settings,
+        );
+      case Routes.browse:
+        return MaterialPageRoute(
+          builder: (_) => const BrowsePage(),
           settings: settings,
         );
       default:
