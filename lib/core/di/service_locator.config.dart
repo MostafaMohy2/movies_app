@@ -28,6 +28,20 @@ import 'package:movies_app/features/home/presentation/cubit/genre_movies_cubit.d
     as _i1060;
 import 'package:movies_app/features/home/presentation/cubit/home_cubit.dart'
     as _i514;
+import 'package:movies_app/features/movie_details/data/data_source/movie_details_api_client.dart'
+    as _i219;
+import 'package:movies_app/features/movie_details/data/mapper/movie_details_mapper.dart'
+    as _i339;
+import 'package:movies_app/features/movie_details/data/repo/movie_details_repo_impl.dart'
+    as _i944;
+import 'package:movies_app/features/movie_details/domain/repo/movie_details_repo.dart'
+    as _i718;
+import 'package:movies_app/features/movie_details/domain/use_cases/get_movie_details_use_case.dart'
+    as _i226;
+import 'package:movies_app/features/movie_details/domain/use_cases/get_movie_suggestions_use_case.dart'
+    as _i404;
+import 'package:movies_app/features/movie_details/presentation/cubit/movie_details_cubit.dart'
+    as _i860;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -43,11 +57,21 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.factory<_i635.HomeMapper>(() => _i635.HomeMapper());
+    gh.factory<_i339.MovieDetailsMapper>(() => _i339.MovieDetailsMapper());
     gh.lazySingleton<_i361.Dio>(() => diModule.provideDio());
     gh.factory<_i122.HomeApiClient>(() => _i122.HomeApiClient(gh<_i361.Dio>()));
+    gh.factory<_i219.MovieDetailsApiClient>(
+      () => _i219.MovieDetailsApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i216.HomeRepo>(
       () =>
           _i651.HomeRepoImpl(gh<_i122.HomeApiClient>(), gh<_i635.HomeMapper>()),
+    );
+    gh.factory<_i718.MovieDetailsRepo>(
+      () => _i944.MovieDetailsRepoImpl(
+        gh<_i219.MovieDetailsApiClient>(),
+        gh<_i339.MovieDetailsMapper>(),
+      ),
     );
     gh.factory<_i927.GetAvailableNowMoviesUseCase>(
       () => _i927.GetAvailableNowMoviesUseCase(gh<_i216.HomeRepo>()),
@@ -61,8 +85,20 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i825.GetMoviesByGenreUseCase>(),
       ),
     );
+    gh.factory<_i226.GetMovieDetailsUseCase>(
+      () => _i226.GetMovieDetailsUseCase(gh<_i718.MovieDetailsRepo>()),
+    );
+    gh.factory<_i404.GetMovieSuggestionsUseCase>(
+      () => _i404.GetMovieSuggestionsUseCase(gh<_i718.MovieDetailsRepo>()),
+    );
     gh.factory<_i1060.GenreMoviesCubit>(
       () => _i1060.GenreMoviesCubit(gh<_i825.GetMoviesByGenreUseCase>()),
+    );
+    gh.factory<_i860.MovieDetailsCubit>(
+      () => _i860.MovieDetailsCubit(
+        gh<_i226.GetMovieDetailsUseCase>(),
+        gh<_i404.GetMovieSuggestionsUseCase>(),
+      ),
     );
     return this;
   }

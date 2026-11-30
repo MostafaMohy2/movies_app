@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../features/home/presentation/screens/genre_movies_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/movie_details/presentation/screens/movie_details_screen.dart';
+import '../entities/movie_entity.dart';
 import 'routes.dart';
 
 class AppRouter {
@@ -21,6 +23,13 @@ class AppRouter {
             genre: args.genre,
             initialMovies: args.initialMovies,
           ),
+          settings: settings,
+        );
+      case Routes.movieDetails:
+        final args = settings.arguments;
+        final movieId = args is MovieEntity ? args.id : args as int;
+        return MaterialPageRoute(
+          builder: (_) => MovieDetailsScreen(movieId: movieId),
           settings: settings,
         );
       case Routes.splash:
