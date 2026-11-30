@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'core/di/service_locator.dart';
 import 'core/l10n/app_localizations.dart';
 import 'core/routing/app_router.dart';
@@ -9,11 +10,19 @@ import 'core/theme/app_theme.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initServiceLocator();
-  runApp(const MoviesApp());
+  final prefs = await SharedPreferences.getInstance();
+  final hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
+  runApp(
+    MoviesApp(
+      initialRoute: hasSeenOnboarding ? Routes.login : Routes.onboarding,
+    ),
+  );
 }
 
 class MoviesApp extends StatelessWidget {
-  const MoviesApp({super.key});
+  const MoviesApp({super.key, this.initialRoute = Routes.onboarding});
+
+  final String initialRoute;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +39,7 @@ class MoviesApp extends StatelessWidget {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
-          initialRoute: Routes.initial,
+          initialRoute: initialRoute,
           onGenerateRoute: AppRouter.onGenerateRoute,
         );
       },
