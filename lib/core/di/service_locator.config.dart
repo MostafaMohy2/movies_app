@@ -25,19 +25,33 @@ import 'package:movies_app/features/auth/data/repository/auth_repository_impl.da
 import 'package:movies_app/features/auth/domain/repository/auth_repository.dart'
     as _i110;
 import 'package:movies_app/features/auth/domain/use_cases/login_with_email_usecase.dart'
-    as _i458;
+    as _i679;
 import 'package:movies_app/features/auth/domain/use_cases/login_with_google_usecase.dart'
-    as _i876;
+    as _i602;
 import 'package:movies_app/features/auth/domain/use_cases/register_user_usecase.dart'
-    as _i951;
+    as _i970;
 import 'package:movies_app/features/auth/domain/use_cases/send_password_reset_usecase.dart'
-    as _i165;
+    as _i452;
 import 'package:movies_app/features/auth/presentation/forgot_password/view/forgot_password_cubit.dart'
     as _i633;
 import 'package:movies_app/features/auth/presentation/login/view/login_cubit.dart'
     as _i1043;
 import 'package:movies_app/features/auth/presentation/register/view/register_cubit.dart'
     as _i763;
+import 'package:movies_app/features/home/data/data_source/home_api_client.dart'
+    as _i122;
+import 'package:movies_app/features/home/data/mapper/home_mapper.dart' as _i635;
+import 'package:movies_app/features/home/data/repo/home_repo_impl.dart'
+    as _i651;
+import 'package:movies_app/features/home/domain/repo/home_repo.dart' as _i216;
+import 'package:movies_app/features/home/domain/use_cases/get_available_now_movies_use_case.dart'
+    as _i927;
+import 'package:movies_app/features/home/domain/use_cases/get_movies_by_genre_use_case.dart'
+    as _i825;
+import 'package:movies_app/features/home/presentation/cubit/genre_movies_cubit.dart'
+    as _i1060;
+import 'package:movies_app/features/home/presentation/cubit/home_cubit.dart'
+    as _i514;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -53,11 +67,23 @@ extension GetItInjectableX on _i174.GetIt {
       () => diModule.sharedPreferences,
       preResolve: true,
     );
-    gh.lazySingleton<_i361.Dio>(() => diModule.dio);
+    gh.factory<_i635.HomeMapper>(() => _i635.HomeMapper());
+    gh.lazySingleton<_i361.Dio>(() => diModule.provideDio());
     gh.lazySingleton<_i59.FirebaseAuth>(() => authDiModule.firebaseAuth);
     gh.lazySingleton<_i116.GoogleSignIn>(() => authDiModule.googleSignIn);
+    gh.factory<_i122.HomeApiClient>(() => _i122.HomeApiClient(gh<_i361.Dio>()));
+    gh.factory<_i216.HomeRepo>(
+      () =>
+          _i651.HomeRepoImpl(gh<_i122.HomeApiClient>(), gh<_i635.HomeMapper>()),
+    );
     gh.lazySingleton<_i112.AppConfigCubit>(
       () => _i112.AppConfigCubit(gh<_i460.SharedPreferences>()),
+    );
+    gh.factory<_i927.GetAvailableNowMoviesUseCase>(
+      () => _i927.GetAvailableNowMoviesUseCase(gh<_i216.HomeRepo>()),
+    );
+    gh.factory<_i825.GetMoviesByGenreUseCase>(
+      () => _i825.GetMoviesByGenreUseCase(gh<_i216.HomeRepo>()),
     );
     gh.lazySingleton<_i1012.AuthRemoteDataSource>(
       () => _i1012.AuthFirebaseDataSourceImpl(
@@ -65,32 +91,41 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i116.GoogleSignIn>(),
       ),
     );
+    gh.factory<_i514.HomeCubit>(
+      () => _i514.HomeCubit(
+        gh<_i927.GetAvailableNowMoviesUseCase>(),
+        gh<_i825.GetMoviesByGenreUseCase>(),
+      ),
+    );
+    gh.factory<_i1060.GenreMoviesCubit>(
+      () => _i1060.GenreMoviesCubit(gh<_i825.GetMoviesByGenreUseCase>()),
+    );
     gh.lazySingleton<_i110.AuthRepository>(
       () => _i539.AuthRepositoryImpl(gh<_i1012.AuthRemoteDataSource>()),
     );
-    gh.factory<_i458.LoginWithEmailUseCase>(
-      () => _i458.LoginWithEmailUseCase(gh<_i110.AuthRepository>()),
+    gh.factory<_i679.LoginWithEmailUseCase>(
+      () => _i679.LoginWithEmailUseCase(gh<_i110.AuthRepository>()),
     );
-    gh.factory<_i876.LoginWithGoogleUseCase>(
-      () => _i876.LoginWithGoogleUseCase(gh<_i110.AuthRepository>()),
+    gh.factory<_i602.LoginWithGoogleUseCase>(
+      () => _i602.LoginWithGoogleUseCase(gh<_i110.AuthRepository>()),
     );
-    gh.factory<_i951.RegisterUserUseCase>(
-      () => _i951.RegisterUserUseCase(gh<_i110.AuthRepository>()),
+    gh.factory<_i970.RegisterUserUseCase>(
+      () => _i970.RegisterUserUseCase(gh<_i110.AuthRepository>()),
     );
-    gh.factory<_i165.SendPasswordResetUseCase>(
-      () => _i165.SendPasswordResetUseCase(gh<_i110.AuthRepository>()),
-    );
-    gh.factory<_i633.ForgotPasswordCubit>(
-      () => _i633.ForgotPasswordCubit(gh<_i165.SendPasswordResetUseCase>()),
+    gh.factory<_i452.SendPasswordResetUseCase>(
+      () => _i452.SendPasswordResetUseCase(gh<_i110.AuthRepository>()),
     );
     gh.factory<_i763.RegisterCubit>(
-      () => _i763.RegisterCubit(gh<_i951.RegisterUserUseCase>()),
+      () => _i763.RegisterCubit(gh<_i970.RegisterUserUseCase>()),
     );
     gh.factory<_i1043.LoginCubit>(
       () => _i1043.LoginCubit(
-        gh<_i458.LoginWithEmailUseCase>(),
-        gh<_i876.LoginWithGoogleUseCase>(),
+        gh<_i679.LoginWithEmailUseCase>(),
+        gh<_i602.LoginWithGoogleUseCase>(),
       ),
+    );
+    gh.factory<_i633.ForgotPasswordCubit>(
+      () => _i633.ForgotPasswordCubit(gh<_i452.SendPasswordResetUseCase>()),
     );
     return this;
   }

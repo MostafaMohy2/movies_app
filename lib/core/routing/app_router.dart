@@ -3,6 +3,8 @@ import 'package:movies_app/core/routing/routes.dart';
 import 'package:movies_app/features/auth/presentation/forgot_password/view/forgot_password_page.dart';
 import 'package:movies_app/features/auth/presentation/login/view/login_page.dart';
 import 'package:movies_app/features/auth/presentation/register/view/register_page.dart';
+import 'package:movies_app/features/home/presentation/screens/genre_movies_screen.dart';
+import 'package:movies_app/features/home/presentation/screens/home_screen.dart';
 import 'package:movies_app/features/onboarding/presentation/pages/onboarding_page.dart';
 
 class AppRouter {
@@ -15,6 +17,20 @@ class AppRouter {
       case Routes.onboarding:
         return MaterialPageRoute(
           builder: (_) => const OnboardingPage(),
+          settings: settings,
+        );
+      case Routes.home:
+        return MaterialPageRoute(
+          builder: (_) => const HomeScreen(),
+          settings: settings,
+        );
+      case Routes.genreMovies:
+        final args = settings.arguments as GenreMoviesArgs;
+        return MaterialPageRoute(
+          builder: (_) => GenreMoviesScreen(
+            genre: args.genre,
+            initialMovies: args.initialMovies,
+          ),
           settings: settings,
         );
       case Routes.login:
