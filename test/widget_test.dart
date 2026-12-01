@@ -69,7 +69,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: const OnboardingPage(),
-        routes: {'/search': (_) => const Scaffold(body: Text('Search'))},
+        routes: {Routes.login: (_) => const Scaffold(body: Text('Login'))},
       ),
     );
 
@@ -90,7 +90,7 @@ void main() {
     expect(find.text('Start Watching Now'), findsOneWidget);
     await tester.tap(find.text('Finish'));
     await tester.pumpAndSettle();
-    expect(find.text('Search'), findsOneWidget);
+    expect(find.text('Login'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('hasSeenOnboarding'), isTrue);
   });

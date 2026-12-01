@@ -22,6 +22,7 @@ class _SearchPageState extends State<SearchPage> {
   void initState() {
     super.initState();
     subscription = cubit.navigation.listen((action) {
+      if (!mounted) return;
       switch (action) {
         case OpenMovieDetails(:final id):
           Navigator.pushNamed(context, Routes.movieDetails, arguments: id);
@@ -84,15 +85,16 @@ class _SearchPageState extends State<SearchPage> {
                 child: BlocBuilder<SearchCubit, SearchState>(
                   builder: (context, state) {
                     if (state.results.isLoading) return const _SearchShimmer();
-                    if (state.results.isError)
+                    if (state.results.isError) {
                       return Center(
                         child: TextButton(
                           onPressed: () => cubit.doAction(SearchRetry()),
                           child: Text(strings.retry),
                         ),
                       );
+                    }
                     final movies = state.results.data ?? [];
-                    if (movies.isEmpty)
+                    if (movies.isEmpty) {
                       return Center(
                         child: Image.asset(
                           'assets/images/empty.png',
@@ -102,6 +104,7 @@ class _SearchPageState extends State<SearchPage> {
                               : strings.noMoviesFound,
                         ),
                       );
+                    }
                     return Column(
                       children: [
                         Expanded(
@@ -133,10 +136,7 @@ class _SearchPageState extends State<SearchPage> {
                           ),
                         ),
                         if (state.loadingMore)
-                          const Padding(
-                            padding: EdgeInsets.all(12),
-                            child: CircularProgressIndicator(),
-                          ),
+                          const SizedBox(height: 120, child: _SearchShimmer()),
                         if (state.loadMoreError)
                           TextButton(
                             onPressed: () => cubit.doAction(SearchLoadMore()),

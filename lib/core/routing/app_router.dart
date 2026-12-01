@@ -4,7 +4,6 @@ import 'package:movies_app/core/routing/routes.dart';
 import 'package:movies_app/features/auth/presentation/forgot_password/view/forgot_password_page.dart';
 import 'package:movies_app/features/auth/presentation/login/view/login_page.dart';
 import 'package:movies_app/features/auth/presentation/register/view/register_page.dart';
-import 'package:movies_app/features/browse/presentation/pages/browse_page.dart';
 import 'package:movies_app/features/home/presentation/screens/genre_movies_screen.dart';
 import 'package:movies_app/features/home/presentation/screens/home_screen.dart';
 import 'package:movies_app/features/movie_details/presentation/screens/movie_details_screen.dart';
@@ -26,11 +25,6 @@ class AppRouter {
       case Routes.search:
         return MaterialPageRoute(
           builder: (_) => const SearchPage(),
-          settings: settings,
-        );
-      case Routes.browse:
-        return MaterialPageRoute(
-          builder: (_) => const BrowsePage(),
           settings: settings,
         );
       case Routes.home:

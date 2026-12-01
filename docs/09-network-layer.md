@@ -26,6 +26,6 @@
 | Feature | Provider / Method & Path | DataSource | Request / Response Model | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | `auth` | Firebase Auth (`signInWithEmailAndPassword`, `createUserWithEmailAndPassword`, `sendPasswordResetEmail`, `signOut`, Google Sign-In) | `AuthFirebaseDataSourceImpl` (`AuthRemoteDataSource`) | `User` -> `AuthUserEntity` via `AuthMapper` | Uses Firebase Auth + `google_sign_in` wrapped in `safeCall` |
-| `browse`, `search` | `GET list_movies.json` | `BrowseRepository` | Movie list -> `MovieEntity` | Uses the shared `Dio` from the service locator and `safeCall`; supports genre, query and page parameters |
+| `search` | `GET list_movies.json` | `SearchRepositoryImpl` | Movie list -> `MovieEntity` | Uses the shared `Dio` from the service locator and `safeCall`; supports query and page parameters |
 
 Search now accesses the existing list endpoint via SearchRepositoryImpl and SearchMoviesUseCase; query_term and page select the results.

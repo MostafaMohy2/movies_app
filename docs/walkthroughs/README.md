@@ -8,3 +8,4 @@ One-line chronological index of completed features, fixes, and significant refac
 # 2026-12-01: [Router merge resolution](2026-12-01_resolve-router-merge.md)
 
 - 2026-12-01: Search navigation, pagination and DI (2026-12-01_search-integration.md).
+- `2026-12-01` — [Clean up search branch routing and loading](2026-12-01_search-branch-cleanup.md)

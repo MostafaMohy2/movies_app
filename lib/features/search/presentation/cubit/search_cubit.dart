@@ -119,8 +119,11 @@ class SearchCubit
 
   Future<void> _loadMore() async {
     final previous = state;
-    if (previous.loadingMore || !previous.hasMore || previous.results.isLoading)
+    if (previous.loadingMore ||
+        !previous.hasMore ||
+        previous.results.isLoading) {
       return;
+    }
     final generation = _generation;
     emit(state.copyWith(loadingMore: true, loadMoreError: false));
     final result = await _search(previous.query, previous.page + 1);
