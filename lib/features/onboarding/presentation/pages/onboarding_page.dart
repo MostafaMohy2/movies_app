@@ -172,7 +172,7 @@ class _OnboardingViewState extends State<_OnboardingView> {
                                     if (!context.mounted) return;
                                     Navigator.of(
                                       context,
-                                    ).pushReplacementNamed(Routes.browse);
+                                    ).pushReplacementNamed(Routes.login);
                                   } else {
                                     _moveTo(pageIndex + 1);
                                   }
@@ -220,4 +220,3 @@ class _OnboardingViewState extends State<_OnboardingView> {
     );
   }
 }
-

@@ -8,6 +8,7 @@ class AppColors {
   static const Color surface = Color(0xFF282A28);
   static const Color primary = Color(0xFFFFBB3B);
   static const Color white = Color(0xFFFFFFFF);
+  static const Color black = Color(0xFF000000);
   static const Color green = Color(0xFF57AA53);
   static const Color red = Color(0xFFE82626);
 
@@ -17,6 +18,7 @@ class AppColors {
   static const Color starRating = primary;
   static const Color primaryDark = Color(0xFFD49B2E);
   static const Color surfaceLight = Color(0xFF323532);
+  static const Color navBarBackground = Color(0xFF1E1F1E);
   static const Color border = Color(0xFF3B3B3B);
 
   static const Color textPrimary = white;
