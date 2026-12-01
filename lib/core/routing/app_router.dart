@@ -9,6 +9,7 @@ import 'package:movies_app/features/home/presentation/screens/genre_movies_scree
 import 'package:movies_app/features/home/presentation/screens/home_screen.dart';
 import 'package:movies_app/features/movie_details/presentation/screens/movie_details_screen.dart';
 import 'package:movies_app/features/onboarding/presentation/pages/onboarding_page.dart';
+import 'package:movies_app/features/search/presentation/pages/search_page.dart';
 
 class AppRouter {
   const AppRouter._();
@@ -20,6 +21,11 @@ class AppRouter {
       case Routes.onboarding:
         return MaterialPageRoute(
           builder: (_) => const OnboardingPage(),
+          settings: settings,
+        );
+      case Routes.search:
+        return MaterialPageRoute(
+          builder: (_) => const SearchPage(),
           settings: settings,
         );
       case Routes.home:

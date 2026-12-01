@@ -8,3 +8,8 @@ One-line chronological index of completed features, fixes, and significant refac
 # Browse architecture refactor
 
 - [2026-12-01 Browse architecture refactor](2026-12-01_browse_refactor.md)
+# 2026-12-01: [Router merge resolution](2026-12-01_resolve-router-merge.md)
+
+- 2026-12-01: Search navigation, pagination and DI (2026-12-01_search-integration.md).
+- `2026-12-01` — [Clean up search branch routing and loading](2026-12-01_search-branch-cleanup.md)
+- `2026-12-01` — [Merge search and browse](2026-12-01_merge-search-browse.md)

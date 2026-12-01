@@ -69,7 +69,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: const OnboardingPage(),
-        routes: {'/login': (_) => const Scaffold(body: Text('Login'))},
+        routes: {Routes.login: (_) => const Scaffold(body: Text('Login'))},
       ),
     );
 
