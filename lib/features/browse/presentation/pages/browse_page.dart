@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/common_ui/movie_card/movie_card.dart';
+import '../../../../core/di/service_locator.dart';
+import '../../../../core/routing/routes.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../data/browse_repository.dart';
 import '../cubit/browse_cubit.dart';
 
 class BrowsePage extends StatelessWidget {
@@ -22,7 +23,7 @@ class BrowsePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => BrowseCubit(BrowseRepository())..selectGenre('Action'),
+      create: (_) => sl<BrowseCubit>()..selectGenre('Action'),
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: SafeArea(
@@ -119,9 +120,20 @@ class BrowsePage extends StatelessWidget {
               mainAxisSpacing: 8,
               childAspectRatio: 2 / 3,
             ),
-            itemCount: state.movies.length,
-            itemBuilder: (context, index) =>
-                MovieCard(movie: state.movies[index]),
+            itemCount: state.movies.length + (state.loadingMore ? 1 : 0),
+            itemBuilder: (context, index) {
+              if (index == state.movies.length) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              final movie = state.movies[index];
+              return MovieCard(
+                movie: movie,
+                onTap: () => Navigator.of(context).pushNamed(
+                  Routes.movieDetails,
+                  arguments: movie,
+                ),
+              );
+            },
           );
         },
       ),

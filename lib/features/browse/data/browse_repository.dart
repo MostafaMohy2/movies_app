@@ -2,7 +2,9 @@ import '../../../core/entities/movie_entity.dart';
 import '../../../core/network/api_result.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/network/safe_call.dart';
+import 'package:injectable/injectable.dart';
 
+@lazySingleton
 class BrowseRepository {
   static const _listMoviesUrl =
       'https://movies-api.accel.li/api/v2/list_movies.json';
