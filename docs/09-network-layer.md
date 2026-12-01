@@ -26,3 +26,4 @@
 | Feature | Provider / Method & Path | DataSource | Request / Response Model | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | `auth` | Firebase Auth (`signInWithEmailAndPassword`, `createUserWithEmailAndPassword`, `sendPasswordResetEmail`, `signOut`, Google Sign-In) | `AuthFirebaseDataSourceImpl` (`AuthRemoteDataSource`) | `User` -> `AuthUserEntity` via `AuthMapper` | Uses Firebase Auth + `google_sign_in` wrapped in `safeCall` |
+| `browse` | `GET list_movies.json` | `BrowseDataSource` | `genre`, `page` -> `BrowseResponse` -> `MovieEntity` | Uses shared Dio and `safeCall`; pagination retries the failed page. |

@@ -38,6 +38,16 @@ import 'package:movies_app/features/auth/presentation/login/view/login_cubit.dar
     as _i1043;
 import 'package:movies_app/features/auth/presentation/register/view/register_cubit.dart'
     as _i763;
+import 'package:movies_app/features/browse/data/browse_data_source.dart'
+    as _i423;
+import 'package:movies_app/features/browse/data/browse_repository.dart'
+    as _i642;
+import 'package:movies_app/features/browse/domain/browse_repository.dart'
+    as _i1027;
+import 'package:movies_app/features/browse/domain/discover_movies_use_case.dart'
+    as _i405;
+import 'package:movies_app/features/browse/presentation/cubit/browse_cubit.dart'
+    as _i610;
 import 'package:movies_app/features/home/data/data_source/home_api_client.dart'
     as _i122;
 import 'package:movies_app/features/home/data/mapper/home_mapper.dart' as _i635;
@@ -86,6 +96,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i361.Dio>(() => diModule.provideDio());
     gh.lazySingleton<_i59.FirebaseAuth>(() => authDiModule.firebaseAuth);
     gh.lazySingleton<_i116.GoogleSignIn>(() => authDiModule.googleSignIn);
+    gh.lazySingleton<_i423.BrowseDataSource>(
+      () => _i423.BrowseDataSource(gh<_i361.Dio>()),
+    );
     gh.factory<_i122.HomeApiClient>(() => _i122.HomeApiClient(gh<_i361.Dio>()));
     gh.factory<_i219.MovieDetailsApiClient>(
       () => _i219.MovieDetailsApiClient(gh<_i361.Dio>()),
@@ -96,6 +109,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i112.AppConfigCubit>(
       () => _i112.AppConfigCubit(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<_i1027.BrowseRepository>(
+      () => _i642.BrowseRepositoryImpl(gh<_i423.BrowseDataSource>()),
     );
     gh.factory<_i718.MovieDetailsRepo>(
       () => _i944.MovieDetailsRepoImpl(
@@ -108,6 +124,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i825.GetMoviesByGenreUseCase>(
       () => _i825.GetMoviesByGenreUseCase(gh<_i216.HomeRepo>()),
+    );
+    gh.factory<_i405.DiscoverMoviesUseCase>(
+      () => _i405.DiscoverMoviesUseCase(gh<_i1027.BrowseRepository>()),
+    );
+    gh.factory<_i610.BrowseCubit>(
+      () => _i610.BrowseCubit(gh<_i405.DiscoverMoviesUseCase>()),
     );
     gh.lazySingleton<_i1012.AuthRemoteDataSource>(
       () => _i1012.AuthFirebaseDataSourceImpl(

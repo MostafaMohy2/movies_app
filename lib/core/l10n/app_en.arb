@@ -1,5 +1,16 @@
 {
   "@@locale": "en",
+  "browse": "Browse",
+  "@browse": {"description": "Browse screen title"},
+  "genreAction": "Action",
+  "genreAdventure": "Adventure",
+  "genreAnimation": "Animation",
+  "genreComedy": "Comedy",
+  "genreCrime": "Crime",
+  "genreDrama": "Drama",
+  "genreHorror": "Horror",
+  "genreSciFi": "Sci-Fi",
+  "genreThriller": "Thriller",
   "appTitle": "Movies App",
   "@appTitle": {
     "description": "Title of the application"
