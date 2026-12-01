@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'core/config/app_config_cubit.dart';
 import 'core/config/app_config_states.dart';
 import 'core/di/service_locator.dart';
@@ -15,11 +16,19 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await initServiceLocator();
-  runApp(const MoviesApp());
+  final prefs = await SharedPreferences.getInstance();
+  final hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
+  runApp(
+    MoviesApp(
+      initialRoute: hasSeenOnboarding ? Routes.login : Routes.onboarding,
+    ),
+  );
 }
 
 class MoviesApp extends StatelessWidget {
-  const MoviesApp({super.key});
+  const MoviesApp({super.key, this.initialRoute = Routes.onboarding});
+
+  final String initialRoute;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +49,7 @@ class MoviesApp extends StatelessWidget {
                 locale: configState.locale,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
-                initialRoute: Routes.initial,
+                initialRoute: initialRoute,
                 onGenerateRoute: AppRouter.onGenerateRoute,
               );
             },

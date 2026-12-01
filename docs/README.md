@@ -19,3 +19,6 @@ Central index for project documentation. All tasks must keep matching docs up to
 ## Walkthrough History
 
 - [walkthroughs/README.md](walkthroughs/README.md) — Chronological log of completed features, fixes, and refactors.
+# Browse feature
+
+See [Browse](13-feature-browse.md) for the browse architecture and navigation.

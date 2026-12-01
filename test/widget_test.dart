@@ -1,36 +1,33 @@
-// NOTE (profile branch): Routes.initial points to ProfilePage for dev/testing.
-// When merging back to main, revert app_router.dart (Routes.initial → Routes.login)
-// and restore this test to expect LoginPage + mock LoginCubit.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:movies_app/core/config/app_config_cubit.dart';
 import 'package:movies_app/core/config/app_config_states.dart';
 import 'package:movies_app/core/di/service_locator.dart';
-import 'package:movies_app/core/network/resources.dart';
-import 'package:movies_app/features/profile/domain/entities/user_profile_entity.dart';
-import 'package:movies_app/features/profile/presentation/profile/view/profile_cubit.dart';
-import 'package:movies_app/features/profile/presentation/profile/view/profile_page.dart';
-import 'package:movies_app/features/profile/presentation/profile/view/profile_states.dart';
+import 'package:movies_app/core/routing/routes.dart';
+import 'package:movies_app/features/auth/presentation/login/view/login_cubit.dart';
+import 'package:movies_app/features/auth/presentation/login/view/login_page.dart';
+import 'package:movies_app/features/auth/presentation/login/view/login_states.dart';
+import 'package:movies_app/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:movies_app/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _MockAppConfigCubit extends Mock implements AppConfigCubit {}
 
-class _MockProfileCubit extends Mock implements ProfileCubit {}
+class _MockLoginCubit extends Mock implements LoginCubit {}
 
 void main() {
   late _MockAppConfigCubit mockAppConfigCubit;
-  late _MockProfileCubit mockProfileCubit;
+  late _MockLoginCubit mockLoginCubit;
 
   setUpAll(() {
     registerFallbackValue(LoadAppConfigAction());
-    registerFallbackValue(const LoadProfileDataAction());
   });
 
   setUp(() async {
     await sl.reset();
     mockAppConfigCubit = _MockAppConfigCubit();
-    mockProfileCubit = _MockProfileCubit();
+    mockLoginCubit = _MockLoginCubit();
 
     when(() => mockAppConfigCubit.state).thenReturn(const AppConfigStates());
     when(
@@ -39,43 +36,62 @@ void main() {
     when(() => mockAppConfigCubit.doAction(any())).thenAnswer((_) async {});
     when(() => mockAppConfigCubit.close()).thenAnswer((_) async {});
 
-    when(() => mockProfileCubit.state).thenReturn(
-      ProfileState(
-        profileResource: Resources.success(
-          data: UserProfileEntity(
-            uid: 'test-uid',
-            name: 'Test User',
-            email: 'test@example.com',
-            phone: '01200000000',
-            avatarAsset: kProfileAvatarAssets.first,
-          ),
-        ),
-      ),
-    );
+    when(() => mockLoginCubit.state).thenReturn(const LoginState());
     when(
-      () => mockProfileCubit.stream,
-    ).thenAnswer((_) => const Stream<ProfileState>.empty());
+      () => mockLoginCubit.stream,
+    ).thenAnswer((_) => const Stream<LoginState>.empty());
     when(
-      () => mockProfileCubit.navigation,
-    ).thenAnswer((_) => const Stream<ProfileNavigationAction>.empty());
-    when(() => mockProfileCubit.doAction(any())).thenAnswer((_) async {});
-    when(() => mockProfileCubit.close()).thenAnswer((_) async {});
+      () => mockLoginCubit.navigation,
+    ).thenAnswer((_) => const Stream<LoginNavigationAction>.empty());
+    when(() => mockLoginCubit.close()).thenAnswer((_) async {});
 
     sl.registerSingleton<AppConfigCubit>(mockAppConfigCubit);
-    sl.registerFactory<ProfileCubit>(() => mockProfileCubit);
+    sl.registerFactory<LoginCubit>(() => mockLoginCubit);
   });
 
   tearDown(() async {
     await sl.reset();
   });
 
-  testWidgets(
-    'App opens on ProfilePage (profile branch: Routes.initial → profile)',
-    (WidgetTester tester) async {
-      await tester.pumpWidget(const MoviesApp());
-      await tester.pump();
-      expect(find.byType(ProfilePage), findsOneWidget);
-      expect(find.byType(MaterialApp), findsOneWidget);
-    },
-  );
+  testWidgets('App opens on LoginPage when initialRoute is login', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MoviesApp(initialRoute: Routes.login));
+    await tester.pump();
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(find.byType(MaterialApp), findsOneWidget);
+  });
+
+  testWidgets('Onboarding moves forward, backward and finishes', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      MaterialApp(
+        home: const OnboardingPage(),
+        routes: {Routes.login: (_) => const Scaffold(body: Text('Login'))},
+      ),
+    );
+
+    expect(find.text('Find Your Next\nFavorite Movie Here'), findsOneWidget);
+    await tester.tap(find.text('Explore Now'));
+    await tester.pumpAndSettle();
+    expect(find.text('Discover Movies'), findsOneWidget);
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Find Your Next\nFavorite Movie Here'), findsOneWidget);
+
+    await tester.tap(find.text('Explore Now'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Start Watching Now'), findsOneWidget);
+    await tester.tap(find.text('Finish'));
+    await tester.pumpAndSettle();
+    expect(find.text('Login'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('hasSeenOnboarding'), isTrue);
+  });
 }

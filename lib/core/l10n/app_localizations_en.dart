@@ -9,6 +9,36 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get browse => 'Browse';
+
+  @override
+  String get genreAction => 'Action';
+
+  @override
+  String get genreAdventure => 'Adventure';
+
+  @override
+  String get genreAnimation => 'Animation';
+
+  @override
+  String get genreComedy => 'Comedy';
+
+  @override
+  String get genreCrime => 'Crime';
+
+  @override
+  String get genreDrama => 'Drama';
+
+  @override
+  String get genreHorror => 'Horror';
+
+  @override
+  String get genreSciFi => 'Sci-Fi';
+
+  @override
+  String get genreThriller => 'Thriller';
+
+  @override
   String get appTitle => 'Movies App';
 
   @override
