@@ -53,10 +53,10 @@ Defined in `lib/core/routing/routes.dart` and handled in `lib/core/routing/app_r
 - `Routes.initial` (`/`), `Routes.splash` (`/splash`)
 - `Routes.onboarding` (`/onboarding`)
 - `Routes.login` (`/login`), `Routes.register` (`/register`), `Routes.forgotPassword` (`/forgot-password`)
-- `Routes.home` (`/home`), `Routes.movieDetails` (`/movie-details`)
-- `Routes.search` (`/search`), `Routes.browse` (`/browse`), `Routes.profile` (`/profile`)
+- `Routes.home` (`/home`), `Routes.genreMovies` (`/genre-movies`), `Routes.movieDetails` (`/movie-details`)
+- `Routes.search` (`/search`), `Routes.browse` (`/browse`)
 
-*(Currently only `Routes.initial` / `Routes.splash` render the foundation placeholder; feature pages will be wired as features are built.)*
+`Routes.initial` and `Routes.splash` currently render onboarding. The profile routes are declared but not handled by `AppRouter`.
 
 ## 5. Golden Rules
 
