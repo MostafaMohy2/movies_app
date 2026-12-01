@@ -54,9 +54,9 @@ Defined in `lib/core/routing/routes.dart` and handled in `lib/core/routing/app_r
 - `Routes.onboarding` (`/onboarding`)
 - `Routes.login` (`/login`), `Routes.register` (`/register`), `Routes.forgotPassword` (`/forgot-password`)
 - `Routes.home` (`/home`), `Routes.genreMovies` (`/genre-movies`), `Routes.movieDetails` (`/movie-details`)
-- `Routes.search` (`/search`)
+- `Routes.search` (`/search`), `Routes.browse` (`/browse`)
 
-`Routes.initial` and `Routes.splash` currently render onboarding. Returning users and users finishing onboarding proceed to login. Browse and profile routes are declared but not handled by `AppRouter`.
+`Routes.initial` and `Routes.splash` currently render onboarding. Returning users and users finishing onboarding proceed to login. The profile route is declared but not handled by `AppRouter`.
 
 ## 5. Golden Rules
 

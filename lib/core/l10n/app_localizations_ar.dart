@@ -9,6 +9,36 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get browse => 'تصفح';
+
+  @override
+  String get genreAction => 'أكشن';
+
+  @override
+  String get genreAdventure => 'مغامرة';
+
+  @override
+  String get genreAnimation => 'رسوم متحركة';
+
+  @override
+  String get genreComedy => 'كوميديا';
+
+  @override
+  String get genreCrime => 'جريمة';
+
+  @override
+  String get genreDrama => 'دراما';
+
+  @override
+  String get genreHorror => 'رعب';
+
+  @override
+  String get genreSciFi => 'خيال علمي';
+
+  @override
+  String get genreThriller => 'إثارة';
+
+  @override
   String get appTitle => 'تطبيق الأفلام';
 
   @override
