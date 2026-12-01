@@ -1,6 +1,8 @@
+import 'package:dio/dio.dart';
+
+import '../../../core/di/service_locator.dart';
 import '../../../core/entities/movie_entity.dart';
 import '../../../core/network/api_result.dart';
-import '../../../core/network/dio_client.dart';
 import '../../../core/network/safe_call.dart';
 
 class BrowseRepository {
@@ -15,9 +17,11 @@ class BrowseRepository {
     return _listMovies({'query_term': query, 'page': page});
   }
 
-  Future<ApiResult<List<MovieEntity>>> _listMovies(Map<String, dynamic> parameters) {
+  Future<ApiResult<List<MovieEntity>>> _listMovies(
+    Map<String, dynamic> parameters,
+  ) {
     return safeCall(() async {
-      final response = await DioClient.client.get<Map<String, dynamic>>(
+      final response = await sl<Dio>().get<Map<String, dynamic>>(
         _listMoviesUrl,
         queryParameters: parameters,
       );
@@ -40,4 +44,3 @@ class BrowseRepository {
     });
   }
 }
-

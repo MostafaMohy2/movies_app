@@ -220,4 +220,3 @@ class _OnboardingViewState extends State<_OnboardingView> {
     );
   }
 }
-

@@ -95,4 +95,3 @@ void main() {
     expect(prefs.getBool('hasSeenOnboarding'), isTrue);
   });
 }
-

@@ -59,4 +59,3 @@ class MoviesApp extends StatelessWidget {
     );
   }
 }
-
