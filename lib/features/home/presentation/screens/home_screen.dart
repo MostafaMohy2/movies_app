@@ -106,7 +106,11 @@ class _HomeScreenContent extends StatelessWidget {
                 child: _HomeBottomNavBar(
                   currentIndex: state.currentBottomNavIndex,
                   onTap: (index) {
-                    context.read<HomeCubit>().onBottomNavTapped(index);
+                    if (index == 1) {
+                      Navigator.pushNamed(context, Routes.search);
+                    } else {
+                      context.read<HomeCubit>().onBottomNavTapped(index);
+                    }
                   },
                 ),
               ),

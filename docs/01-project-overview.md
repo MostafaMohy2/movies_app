@@ -64,3 +64,5 @@ Defined in `lib/core/routing/routes.dart` and handled in `lib/core/routing/app_r
 - `lib/core/` never imports `lib/features/`; features never import each other directly.
 - Every shared UI widget in `lib/core/common_ui/` must be registered in [04-theme-and-ui-components.md](04-theme-and-ui-components.md).
 - Run `dart format --output=none --set-exit-if-changed .`, `flutter analyze --no-fatal-infos`, and `flutter test` before committing.
+
+The Home search navigation item opens Routes.search; selecting a search result opens Routes.movieDetails with its movie ID.

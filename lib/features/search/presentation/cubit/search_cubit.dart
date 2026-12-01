@@ -1,36 +1,86 @@
 import 'dart:async';
-
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/entities/movie_entity.dart';
-import '../../../../core/network/api_result.dart';
-import '../../../browse/data/browse_repository.dart';
+import 'package:injectable/injectable.dart';
+import 'package:movies_app/core/base/base_cubit.dart';
+import 'package:movies_app/core/entities/movie_entity.dart';
+import 'package:movies_app/core/network/api_result.dart';
+import 'package:movies_app/core/network/resources.dart';
+import '../../domain/search_movies_use_case.dart';
 
 class SearchState {
+  final String query;
+  final Resources<List<MovieEntity>> results;
+  final int page;
+  final bool hasMore, loadingMore, loadMoreError;
   const SearchState({
     this.query = '',
-    this.movies = const [],
-    this.loading = false,
-    this.loadingMore = false,
-    this.error,
+    this.results = const Resources.initial(),
     this.page = 0,
     this.hasMore = false,
+    this.loadingMore = false,
+    this.loadMoreError = false,
   });
-  final String query;
-  final List<MovieEntity> movies;
-  final bool loading;
-  final bool loadingMore;
-  final String? error;
-  final int page;
-  final bool hasMore;
+  SearchState copyWith({
+    String? query,
+    Resources<List<MovieEntity>>? results,
+    int? page,
+    bool? hasMore,
+    bool? loadingMore,
+    bool? loadMoreError,
+  }) => SearchState(
+    query: query ?? this.query,
+    results: results ?? this.results,
+    page: page ?? this.page,
+    hasMore: hasMore ?? this.hasMore,
+    loadingMore: loadingMore ?? this.loadingMore,
+    loadMoreError: loadMoreError ?? this.loadMoreError,
+  );
 }
 
-class SearchCubit extends Cubit<SearchState> {
-  SearchCubit(this._repository) : super(const SearchState());
-  final BrowseRepository _repository;
+sealed class SearchAction {}
+
+class SearchQueryChanged extends SearchAction {
+  final String query;
+  SearchQueryChanged(this.query);
+}
+
+class SearchLoadMore extends SearchAction {}
+
+class SearchRetry extends SearchAction {}
+
+class SearchMovieSelected extends SearchAction {
+  final int id;
+  SearchMovieSelected(this.id);
+}
+
+sealed class SearchNavigationAction {}
+
+class OpenMovieDetails extends SearchNavigationAction {
+  final int id;
+  OpenMovieDetails(this.id);
+}
+
+@injectable
+class SearchCubit
+    extends BaseCubit<SearchState, SearchAction, SearchNavigationAction> {
+  final SearchMoviesUseCase _search;
   Timer? _debounce;
   int _generation = 0;
+  SearchCubit(this._search) : super(const SearchState());
+  @override
+  Future<void> doAction(SearchAction action) async {
+    switch (action) {
+      case SearchQueryChanged(:final query):
+        _changeQuery(query);
+      case SearchLoadMore():
+        await _loadMore();
+      case SearchRetry():
+        _changeQuery(state.query);
+      case SearchMovieSelected(:final id):
+        emitNavigation(OpenMovieDetails(id));
+    }
+  }
 
-  void search(String value) {
+  void _changeQuery(String value) {
     _debounce?.cancel();
     final query = value.trim();
     final generation = ++_generation;
@@ -38,74 +88,58 @@ class SearchCubit extends Cubit<SearchState> {
       emit(const SearchState());
       return;
     }
-    emit(SearchState(query: query, loading: true));
+    emit(SearchState(query: query, results: const Resources.loading()));
     _debounce = Timer(
       const Duration(milliseconds: 400),
-      () => _fetch(query, generation),
+      () => _fetchFirst(query, generation),
     );
   }
 
-  Future<void> _fetch(String query, int generation) async {
-    final result = await _repository.searchMovies(query, 1);
+  Future<void> _fetchFirst(String query, int generation) async {
+    final result = await _search(query, 1);
     if (isClosed || generation != _generation) return;
     switch (result) {
-      case Success(:final data):
+      case Success<List<MovieEntity>>(:final data):
         final movies = data ?? [];
         emit(
-          SearchState(
-            query: query,
-            movies: movies,
+          state.copyWith(
+            results: Resources.success(data: movies),
             page: 1,
             hasMore: movies.length == 20,
           ),
         );
-      case Failure(:final message):
-        emit(SearchState(query: query, error: message));
+      case Failure<List<MovieEntity>>(:final exception, :final message):
+        emit(
+          state.copyWith(
+            results: Resources.failure(exception: exception, message: message),
+          ),
+        );
     }
   }
 
-  Future<void> loadMore() async {
+  Future<void> _loadMore() async {
     final previous = state;
-    if (previous.loading ||
-        previous.loadingMore ||
-        !previous.hasMore ||
-        previous.error != null)
+    if (previous.loadingMore || !previous.hasMore || previous.results.isLoading)
       return;
     final generation = _generation;
-    emit(
-      SearchState(
-        query: previous.query,
-        movies: previous.movies,
-        page: previous.page,
-        hasMore: true,
-        loadingMore: true,
-      ),
-    );
-    final result = await _repository.searchMovies(
-      previous.query,
-      previous.page + 1,
-    );
+    emit(state.copyWith(loadingMore: true, loadMoreError: false));
+    final result = await _search(previous.query, previous.page + 1);
     if (isClosed || generation != _generation) return;
     switch (result) {
-      case Success(:final data):
+      case Success<List<MovieEntity>>(:final data):
         final movies = data ?? [];
         emit(
-          SearchState(
-            query: previous.query,
-            movies: [...previous.movies, ...movies],
+          state.copyWith(
+            results: Resources.success(
+              data: [...?previous.results.data, ...movies],
+            ),
             page: previous.page + 1,
             hasMore: movies.length == 20,
+            loadingMore: false,
           ),
         );
-      case Failure():
-        emit(
-          SearchState(
-            query: previous.query,
-            movies: previous.movies,
-            page: previous.page,
-            hasMore: false,
-          ),
-        );
+      case Failure<List<MovieEntity>>():
+        emit(state.copyWith(loadingMore: false, loadMoreError: true));
     }
   }
 

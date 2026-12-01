@@ -6,3 +6,5 @@ One-line chronological index of completed features, fixes, and significant refac
 - `2026-11-26` — [Remove ApiService and scaffold auth feature on feat/auth-profile](2026-11-26_auth-scaffold-and-remove-api-service.md)
 - `2026-12-01` — [Regenerate service_locator.config.dart for AppConfigCubit and auth DI](2026-12-01_regenerate-service-locator-config.md)
 # 2026-12-01: [Router merge resolution](2026-12-01_resolve-router-merge.md)
+
+- 2026-12-01: Search navigation, pagination and DI (2026-12-01_search-integration.md).
