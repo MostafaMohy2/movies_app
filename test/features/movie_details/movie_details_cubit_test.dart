@@ -11,6 +11,10 @@ import 'package:movies_app/features/movie_details/domain/use_cases/get_movie_det
 import 'package:movies_app/features/movie_details/domain/use_cases/get_movie_suggestions_use_case.dart';
 import 'package:movies_app/features/movie_details/presentation/cubit/movie_details_cubit.dart';
 import 'package:movies_app/features/movie_details/presentation/cubit/movie_details_state.dart';
+import 'package:movies_app/features/profile/domain/entities/profile_movie_entity.dart';
+import 'package:movies_app/features/profile/domain/use_cases/add_to_history_usecase.dart';
+import 'package:movies_app/features/profile/domain/use_cases/get_watch_list_usecase.dart';
+import 'package:movies_app/features/profile/domain/use_cases/toggle_watch_list_usecase.dart';
 
 class _MockGetMovieDetailsUseCase extends Mock
     implements GetMovieDetailsUseCase {}
@@ -18,9 +22,31 @@ class _MockGetMovieDetailsUseCase extends Mock
 class _MockGetMovieSuggestionsUseCase extends Mock
     implements GetMovieSuggestionsUseCase {}
 
+class _MockAddToHistoryUseCase extends Mock implements AddToHistoryUseCase {}
+
+class _MockToggleWatchListUseCase extends Mock
+    implements ToggleWatchListUseCase {}
+
+class _MockGetWatchListUseCase extends Mock implements GetWatchListUseCase {}
+
 void main() {
   late _MockGetMovieDetailsUseCase getMovieDetailsUseCase;
   late _MockGetMovieSuggestionsUseCase getMovieSuggestionsUseCase;
+  late _MockAddToHistoryUseCase addToHistoryUseCase;
+  late _MockToggleWatchListUseCase toggleWatchListUseCase;
+  late _MockGetWatchListUseCase getWatchListUseCase;
+
+  setUpAll(() {
+    registerFallbackValue(
+      ProfileMovieEntity(
+        movieId: 0,
+        title: '',
+        posterUrl: '',
+        rating: 0,
+        timestamp: DateTime.utc(2026),
+      ),
+    );
+  });
 
   const sampleDetails = MovieDetailsEntity(
     id: 42,
@@ -49,14 +75,40 @@ void main() {
     MovieEntity(id: 101, image: 'https://example.com/m1.jpg', rating: 7.7),
   ];
 
+  final sampleProfileMovie = ProfileMovieEntity(
+    movieId: 42,
+    title: 'Doctor Strange',
+    posterUrl: 'https://example.com/poster.jpg',
+    rating: 7.6,
+    timestamp: DateTime.utc(2026),
+  );
+
+  MovieDetailsCubit buildCubit() => MovieDetailsCubit(
+    getMovieDetailsUseCase,
+    getMovieSuggestionsUseCase,
+    addToHistoryUseCase,
+    toggleWatchListUseCase,
+    getWatchListUseCase,
+  );
+
   setUp(() {
     getMovieDetailsUseCase = _MockGetMovieDetailsUseCase();
     getMovieSuggestionsUseCase = _MockGetMovieSuggestionsUseCase();
+    addToHistoryUseCase = _MockAddToHistoryUseCase();
+    toggleWatchListUseCase = _MockToggleWatchListUseCase();
+    getWatchListUseCase = _MockGetWatchListUseCase();
+
+    when(
+      () => addToHistoryUseCase(any()),
+    ).thenAnswer((_) async => const Success(null));
+    when(
+      () => getWatchListUseCase(),
+    ).thenAnswer((_) async => const Success([]));
   });
 
   group('MovieDetailsCubit', () {
     blocTest<MovieDetailsCubit, MovieDetailsState>(
-      'emits loading then success when details and suggestions succeed',
+      'emits loading then success, logs history, and initializes isBookmarked',
       build: () {
         when(
           () => getMovieDetailsUseCase(42),
@@ -64,10 +116,10 @@ void main() {
         when(
           () => getMovieSuggestionsUseCase(42),
         ).thenAnswer((_) async => const Success(sampleSuggestions));
-        return MovieDetailsCubit(
-          getMovieDetailsUseCase,
-          getMovieSuggestionsUseCase,
-        );
+        when(
+          () => getWatchListUseCase(),
+        ).thenAnswer((_) async => Success([sampleProfileMovie]));
+        return buildCubit();
       },
       act: (cubit) => cubit.loadMovieDetails(42),
       expect: () => [
@@ -98,7 +150,46 @@ void main() {
               (s) => s.suggestionsResource.data?.length,
               'suggestions count',
               1,
-            ),
+            )
+            .having((s) => s.isBookmarked, 'isBookmarked', isTrue),
+      ],
+      verify: (_) {
+        verify(() => addToHistoryUseCase(any())).called(1);
+        verify(() => getWatchListUseCase()).called(1);
+      },
+    );
+
+    blocTest<MovieDetailsCubit, MovieDetailsState>(
+      'still succeeds when addToHistory fails',
+      build: () {
+        when(
+          () => getMovieDetailsUseCase(42),
+        ).thenAnswer((_) async => const Success(sampleDetails));
+        when(
+          () => getMovieSuggestionsUseCase(42),
+        ).thenAnswer((_) async => const Success(sampleSuggestions));
+        when(() => addToHistoryUseCase(any())).thenAnswer(
+          (_) async => const Failure(
+            exception: NetworkError(message: 'Firestore offline'),
+            message: 'Firestore offline',
+          ),
+        );
+        return buildCubit();
+      },
+      act: (cubit) => cubit.loadMovieDetails(42),
+      expect: () => [
+        isA<MovieDetailsState>().having(
+          (s) => s.detailsResource.isLoading,
+          'details loading',
+          isTrue,
+        ),
+        isA<MovieDetailsState>()
+            .having(
+              (s) => s.detailsResource.isSuccess,
+              'details success',
+              isTrue,
+            )
+            .having((s) => s.isBookmarked, 'isBookmarked', isFalse),
       ],
     );
 
@@ -114,10 +205,7 @@ void main() {
         when(
           () => getMovieSuggestionsUseCase(42),
         ).thenAnswer((_) async => const Success(sampleSuggestions));
-        return MovieDetailsCubit(
-          getMovieDetailsUseCase,
-          getMovieSuggestionsUseCase,
-        );
+        return buildCubit();
       },
       act: (cubit) => cubit.loadMovieDetails(42),
       expect: () => [
@@ -134,18 +222,75 @@ void main() {
               'No internet',
             ),
       ],
+      verify: (_) {
+        verifyNever(() => addToHistoryUseCase(any()));
+        verifyNever(() => getWatchListUseCase());
+      },
     );
 
     blocTest<MovieDetailsCubit, MovieDetailsState>(
-      'toggleBookmark flips isBookmarked state',
-      build: () =>
-          MovieDetailsCubit(getMovieDetailsUseCase, getMovieSuggestionsUseCase),
-      act: (cubit) => cubit.toggleBookmark(),
+      'toggleBookmark calls ToggleWatchListUseCase and updates isBookmarked',
+      build: () {
+        when(
+          () => getMovieDetailsUseCase(42),
+        ).thenAnswer((_) async => const Success(sampleDetails));
+        when(
+          () => getMovieSuggestionsUseCase(42),
+        ).thenAnswer((_) async => const Success(sampleSuggestions));
+        when(
+          () => toggleWatchListUseCase(any()),
+        ).thenAnswer((_) async => const Success(true));
+        return buildCubit();
+      },
+      act: (cubit) async {
+        await cubit.loadMovieDetails(42);
+        await cubit.toggleBookmark();
+      },
+      skip: 2,
       expect: () => [
         isA<MovieDetailsState>().having(
           (s) => s.isBookmarked,
           'isBookmarked',
           isTrue,
+        ),
+      ],
+      verify: (_) {
+        verify(() => toggleWatchListUseCase(any())).called(1);
+      },
+    );
+
+    blocTest<MovieDetailsCubit, MovieDetailsState>(
+      'toggleBookmark reverts isBookmarked on Failure',
+      build: () {
+        when(
+          () => getMovieDetailsUseCase(42),
+        ).thenAnswer((_) async => const Success(sampleDetails));
+        when(
+          () => getMovieSuggestionsUseCase(42),
+        ).thenAnswer((_) async => const Success(sampleSuggestions));
+        when(() => toggleWatchListUseCase(any())).thenAnswer(
+          (_) async => const Failure(
+            exception: NetworkError(message: 'Failed'),
+            message: 'Failed',
+          ),
+        );
+        return buildCubit();
+      },
+      act: (cubit) async {
+        await cubit.loadMovieDetails(42);
+        await cubit.toggleBookmark();
+      },
+      skip: 2,
+      expect: () => [
+        isA<MovieDetailsState>().having(
+          (s) => s.isBookmarked,
+          'optimistic true',
+          isTrue,
+        ),
+        isA<MovieDetailsState>().having(
+          (s) => s.isBookmarked,
+          'reverted false',
+          isFalse,
         ),
       ],
     );
