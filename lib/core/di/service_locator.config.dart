@@ -66,6 +66,14 @@ import 'package:movies_app/features/movie_details/domain/use_cases/get_movie_sug
     as _i404;
 import 'package:movies_app/features/movie_details/presentation/cubit/movie_details_cubit.dart'
     as _i860;
+import 'package:movies_app/features/search/data/search_repository_impl.dart'
+    as _i901;
+import 'package:movies_app/features/search/domain/search_movies_use_case.dart'
+    as _i180;
+import 'package:movies_app/features/search/domain/search_repository.dart'
+    as _i163;
+import 'package:movies_app/features/search/presentation/cubit/search_cubit.dart'
+    as _i505;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -86,6 +94,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i361.Dio>(() => diModule.provideDio());
     gh.lazySingleton<_i59.FirebaseAuth>(() => authDiModule.firebaseAuth);
     gh.lazySingleton<_i116.GoogleSignIn>(() => authDiModule.googleSignIn);
+    gh.lazySingleton<_i163.SearchRepository>(
+      () => _i901.SearchRepositoryImpl(gh<_i361.Dio>()),
+    );
     gh.factory<_i122.HomeApiClient>(() => _i122.HomeApiClient(gh<_i361.Dio>()));
     gh.factory<_i219.MovieDetailsApiClient>(
       () => _i219.MovieDetailsApiClient(gh<_i361.Dio>()),
@@ -96,6 +107,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i112.AppConfigCubit>(
       () => _i112.AppConfigCubit(gh<_i460.SharedPreferences>()),
+    );
+    gh.factory<_i180.SearchMoviesUseCase>(
+      () => _i180.SearchMoviesUseCase(gh<_i163.SearchRepository>()),
     );
     gh.factory<_i718.MovieDetailsRepo>(
       () => _i944.MovieDetailsRepoImpl(
@@ -114,6 +128,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i59.FirebaseAuth>(),
         gh<_i116.GoogleSignIn>(),
       ),
+    );
+    gh.factory<_i505.SearchCubit>(
+      () => _i505.SearchCubit(gh<_i180.SearchMoviesUseCase>()),
     );
     gh.factory<_i514.HomeCubit>(
       () => _i514.HomeCubit(

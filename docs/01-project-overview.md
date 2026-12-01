@@ -53,10 +53,10 @@ Defined in `lib/core/routing/routes.dart` and handled in `lib/core/routing/app_r
 - `Routes.initial` (`/`), `Routes.splash` (`/splash`)
 - `Routes.onboarding` (`/onboarding`)
 - `Routes.login` (`/login`), `Routes.register` (`/register`), `Routes.forgotPassword` (`/forgot-password`)
-- `Routes.home` (`/home`), `Routes.movieDetails` (`/movie-details`)
-- `Routes.search` (`/search`), `Routes.browse` (`/browse`), `Routes.profile` (`/profile`)
+- `Routes.home` (`/home`), `Routes.genreMovies` (`/genre-movies`), `Routes.movieDetails` (`/movie-details`)
+- `Routes.search` (`/search`)
 
-*(Currently only `Routes.initial` / `Routes.splash` render the foundation placeholder; feature pages will be wired as features are built.)*
+`Routes.initial` and `Routes.splash` currently render onboarding. Returning users and users finishing onboarding proceed to login. Browse and profile routes are declared but not handled by `AppRouter`.
 
 ## 5. Golden Rules
 
@@ -64,3 +64,5 @@ Defined in `lib/core/routing/routes.dart` and handled in `lib/core/routing/app_r
 - `lib/core/` never imports `lib/features/`; features never import each other directly.
 - Every shared UI widget in `lib/core/common_ui/` must be registered in [04-theme-and-ui-components.md](04-theme-and-ui-components.md).
 - Run `dart format --output=none --set-exit-if-changed .`, `flutter analyze --no-fatal-infos`, and `flutter test` before committing.
+
+The Home search navigation item opens Routes.search; selecting a search result opens Routes.movieDetails with its movie ID.
