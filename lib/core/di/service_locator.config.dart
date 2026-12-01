@@ -10,6 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
 import 'package:dio/dio.dart' as _i361;
 import 'package:firebase_auth/firebase_auth.dart' as _i59;
 import 'package:get_it/get_it.dart' as _i174;
@@ -76,6 +77,36 @@ import 'package:movies_app/features/movie_details/domain/use_cases/get_movie_sug
     as _i404;
 import 'package:movies_app/features/movie_details/presentation/cubit/movie_details_cubit.dart'
     as _i860;
+import 'package:movies_app/features/profile/data/data_sources/profile_remote_data_source.dart'
+    as _i1047;
+import 'package:movies_app/features/profile/data/di/profile_di_module.dart'
+    as _i537;
+import 'package:movies_app/features/profile/data/repositories/profile_repository_impl.dart'
+    as _i263;
+import 'package:movies_app/features/profile/domain/repositories/profile_repository.dart'
+    as _i625;
+import 'package:movies_app/features/profile/domain/use_cases/add_to_history_usecase.dart'
+    as _i620;
+import 'package:movies_app/features/profile/domain/use_cases/delete_account_usecase.dart'
+    as _i266;
+import 'package:movies_app/features/profile/domain/use_cases/get_history_usecase.dart'
+    as _i401;
+import 'package:movies_app/features/profile/domain/use_cases/get_user_profile_usecase.dart'
+    as _i636;
+import 'package:movies_app/features/profile/domain/use_cases/get_watch_list_usecase.dart'
+    as _i141;
+import 'package:movies_app/features/profile/domain/use_cases/send_reset_password_usecase.dart'
+    as _i45;
+import 'package:movies_app/features/profile/domain/use_cases/sign_out_usecase.dart'
+    as _i402;
+import 'package:movies_app/features/profile/domain/use_cases/toggle_watch_list_usecase.dart'
+    as _i586;
+import 'package:movies_app/features/profile/domain/use_cases/update_user_profile_usecase.dart'
+    as _i727;
+import 'package:movies_app/features/profile/presentation/profile/view/profile_cubit.dart'
+    as _i147;
+import 'package:movies_app/features/profile/presentation/update_profile/view/update_profile_cubit.dart'
+    as _i11;
 import 'package:movies_app/features/search/data/search_repository_impl.dart'
     as _i901;
 import 'package:movies_app/features/search/domain/search_movies_use_case.dart'
@@ -95,6 +126,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final diModule = _$DiModule();
     final authDiModule = _$AuthDiModule();
+    final profileDiModule = _$ProfileDiModule();
     await gh.factoryAsync<_i460.SharedPreferences>(
       () => diModule.sharedPreferences,
       preResolve: true,
@@ -104,6 +136,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i361.Dio>(() => diModule.provideDio());
     gh.lazySingleton<_i59.FirebaseAuth>(() => authDiModule.firebaseAuth);
     gh.lazySingleton<_i116.GoogleSignIn>(() => authDiModule.googleSignIn);
+    gh.lazySingleton<_i974.FirebaseFirestore>(() => profileDiModule.firestore);
     gh.lazySingleton<_i163.SearchRepository>(
       () => _i901.SearchRepositoryImpl(gh<_i361.Dio>()),
     );
@@ -145,11 +178,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i610.BrowseCubit>(
       () => _i610.BrowseCubit(gh<_i405.DiscoverMoviesUseCase>()),
     );
+    gh.lazySingleton<_i1047.ProfileRemoteDataSource>(
+      () => _i1047.ProfileFirebaseDataSourceImpl(
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i59.FirebaseAuth>(),
+        gh<_i116.GoogleSignIn>(),
+      ),
+    );
     gh.lazySingleton<_i1012.AuthRemoteDataSource>(
       () => _i1012.AuthFirebaseDataSourceImpl(
         gh<_i59.FirebaseAuth>(),
         gh<_i116.GoogleSignIn>(),
       ),
+    );
+    gh.lazySingleton<_i625.ProfileRepository>(
+      () => _i263.ProfileRepositoryImpl(gh<_i1047.ProfileRemoteDataSource>()),
     );
     gh.factory<_i505.SearchCubit>(
       () => _i505.SearchCubit(gh<_i180.SearchMoviesUseCase>()),
@@ -169,14 +212,44 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1060.GenreMoviesCubit>(
       () => _i1060.GenreMoviesCubit(gh<_i825.GetMoviesByGenreUseCase>()),
     );
+    gh.lazySingleton<_i110.AuthRepository>(
+      () => _i539.AuthRepositoryImpl(gh<_i1012.AuthRemoteDataSource>()),
+    );
+    gh.factory<_i620.AddToHistoryUseCase>(
+      () => _i620.AddToHistoryUseCase(gh<_i625.ProfileRepository>()),
+    );
+    gh.factory<_i266.DeleteAccountUseCase>(
+      () => _i266.DeleteAccountUseCase(gh<_i625.ProfileRepository>()),
+    );
+    gh.factory<_i401.GetHistoryUseCase>(
+      () => _i401.GetHistoryUseCase(gh<_i625.ProfileRepository>()),
+    );
+    gh.factory<_i636.GetUserProfileUseCase>(
+      () => _i636.GetUserProfileUseCase(gh<_i625.ProfileRepository>()),
+    );
+    gh.factory<_i141.GetWatchListUseCase>(
+      () => _i141.GetWatchListUseCase(gh<_i625.ProfileRepository>()),
+    );
+    gh.factory<_i45.SendResetPasswordUseCase>(
+      () => _i45.SendResetPasswordUseCase(gh<_i625.ProfileRepository>()),
+    );
+    gh.factory<_i402.SignOutUseCase>(
+      () => _i402.SignOutUseCase(gh<_i625.ProfileRepository>()),
+    );
+    gh.factory<_i586.ToggleWatchListUseCase>(
+      () => _i586.ToggleWatchListUseCase(gh<_i625.ProfileRepository>()),
+    );
+    gh.factory<_i727.UpdateUserProfileUseCase>(
+      () => _i727.UpdateUserProfileUseCase(gh<_i625.ProfileRepository>()),
+    );
     gh.factory<_i860.MovieDetailsCubit>(
       () => _i860.MovieDetailsCubit(
         gh<_i226.GetMovieDetailsUseCase>(),
         gh<_i404.GetMovieSuggestionsUseCase>(),
+        gh<_i620.AddToHistoryUseCase>(),
+        gh<_i586.ToggleWatchListUseCase>(),
+        gh<_i141.GetWatchListUseCase>(),
       ),
-    );
-    gh.lazySingleton<_i110.AuthRepository>(
-      () => _i539.AuthRepositoryImpl(gh<_i1012.AuthRemoteDataSource>()),
     );
     gh.factory<_i679.LoginWithEmailUseCase>(
       () => _i679.LoginWithEmailUseCase(gh<_i110.AuthRepository>()),
@@ -190,8 +263,24 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i452.SendPasswordResetUseCase>(
       () => _i452.SendPasswordResetUseCase(gh<_i110.AuthRepository>()),
     );
+    gh.factory<_i147.ProfileCubit>(
+      () => _i147.ProfileCubit(
+        gh<_i636.GetUserProfileUseCase>(),
+        gh<_i141.GetWatchListUseCase>(),
+        gh<_i401.GetHistoryUseCase>(),
+        gh<_i402.SignOutUseCase>(),
+      ),
+    );
     gh.factory<_i763.RegisterCubit>(
       () => _i763.RegisterCubit(gh<_i970.RegisterUserUseCase>()),
+    );
+    gh.factory<_i11.UpdateProfileCubit>(
+      () => _i11.UpdateProfileCubit(
+        gh<_i636.GetUserProfileUseCase>(),
+        gh<_i727.UpdateUserProfileUseCase>(),
+        gh<_i266.DeleteAccountUseCase>(),
+        gh<_i45.SendResetPasswordUseCase>(),
+      ),
     );
     gh.factory<_i1043.LoginCubit>(
       () => _i1043.LoginCubit(
@@ -209,3 +298,5 @@ extension GetItInjectableX on _i174.GetIt {
 class _$DiModule extends _i384.DiModule {}
 
 class _$AuthDiModule extends _i1068.AuthDiModule {}
+
+class _$ProfileDiModule extends _i537.ProfileDiModule {}

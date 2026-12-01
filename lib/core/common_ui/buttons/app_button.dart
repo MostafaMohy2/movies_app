@@ -9,6 +9,7 @@ class AppButton extends StatelessWidget {
   final bool isLoading;
   final bool isEnabled;
   final Widget? leading;
+  final Widget? trailing;
   final Color backgroundColor;
   final Color foregroundColor;
   final double? height;
@@ -21,6 +22,7 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.isEnabled = true,
     this.leading,
+    this.trailing,
     this.backgroundColor = AppColors.primary,
     this.foregroundColor = Colors.black,
     this.height,
@@ -69,6 +71,7 @@ class AppButton extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (trailing != null) ...[SizedBox(width: 8.w), trailing!],
                 ],
               ),
       ),

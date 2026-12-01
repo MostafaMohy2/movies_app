@@ -68,5 +68,20 @@
   "back": "رجوع",
   "invalidPhone": "رقم الهاتف غير صالح",
   "phoneCantBeEmpty": "لا يمكن أن يكون رقم الهاتف فارغاً",
-  "phoneIsInInvalidFormat": "يرجى إدخال رقم هاتف صالح"
+  "phoneIsInInvalidFormat": "يرجى إدخال رقم هاتف صالح",
+  "watchList": "قائمة المشاهدة",
+  "wishList": "قائمة الرغبات",
+  "history": "السجل",
+  "editProfile": "تعديل الملف الشخصي",
+  "exit": "خروج",
+  "updateProfile": "تحديث الملف الشخصي",
+  "pickAvatar": "اختر صورة رمزية",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+  "deleteAccount": "حذف الحساب",
+  "updateData": "تحديث البيانات",
+  "deleteAccountConfirmTitle": "حذف الحساب",
+  "deleteAccountConfirmMessage": "هل أنت متأكد من رغبتك في حذف حسابك وجميع بياناتك نهائياً؟",
+  "cancel": "إلغاء",
+  "delete": "حذف",
+  "profileUpdated": "تم تحديث الملف الشخصي بنجاح."
 }

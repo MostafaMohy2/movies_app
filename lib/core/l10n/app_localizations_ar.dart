@@ -218,4 +218,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get phoneIsInInvalidFormat => 'يرجى إدخال رقم هاتف صالح';
+
+  @override
+  String get watchList => 'قائمة المشاهدة';
+
+  @override
+  String get wishList => 'قائمة الرغبات';
+
+  @override
+  String get history => 'السجل';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get exit => 'خروج';
+
+  @override
+  String get updateProfile => 'تحديث الملف الشخصي';
+
+  @override
+  String get pickAvatar => 'اختر صورة رمزية';
+
+  @override
+  String get resetPassword => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get updateData => 'تحديث البيانات';
+
+  @override
+  String get deleteAccountConfirmTitle => 'حذف الحساب';
+
+  @override
+  String get deleteAccountConfirmMessage =>
+      'هل أنت متأكد من رغبتك في حذف حسابك وجميع بياناتك نهائياً؟';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get profileUpdated => 'تم تحديث الملف الشخصي بنجاح.';
 }

@@ -114,6 +114,10 @@ class _HomeScreenContent extends StatelessWidget {
                       Navigator.pushNamed(context, Routes.browse);
                       return;
                     }
+                    if (index == 3) {
+                      Navigator.pushNamed(context, Routes.profile);
+                      return;
+                    }
                     context.read<HomeCubit>().onBottomNavTapped(index);
                   },
                 ),

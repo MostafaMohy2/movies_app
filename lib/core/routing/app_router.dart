@@ -9,6 +9,9 @@ import 'package:movies_app/features/home/presentation/screens/genre_movies_scree
 import 'package:movies_app/features/home/presentation/screens/home_screen.dart';
 import 'package:movies_app/features/movie_details/presentation/screens/movie_details_screen.dart';
 import 'package:movies_app/features/onboarding/presentation/pages/onboarding_page.dart';
+import 'package:movies_app/features/profile/domain/entities/user_profile_entity.dart';
+import 'package:movies_app/features/profile/presentation/profile/view/profile_page.dart';
+import 'package:movies_app/features/profile/presentation/update_profile/view/update_profile_page.dart';
 import 'package:movies_app/features/search/presentation/pages/search_page.dart';
 
 class AppRouter {
@@ -67,6 +70,19 @@ class AppRouter {
       case Routes.forgotPassword:
         return MaterialPageRoute(
           builder: (_) => const ForgotPasswordPage(),
+          settings: settings,
+        );
+      case Routes.profile:
+        return MaterialPageRoute(
+          builder: (_) => const ProfilePage(),
+          settings: settings,
+        );
+      case Routes.updateProfile:
+        final args = settings.arguments;
+        return MaterialPageRoute(
+          builder: (_) => UpdateProfilePage(
+            initialProfile: args is UserProfileEntity ? args : null,
+          ),
           settings: settings,
         );
       default:
