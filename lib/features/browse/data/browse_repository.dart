@@ -13,8 +13,9 @@ class BrowseRepositoryImpl implements BrowseRepository {
   Future<ApiResult<List<MovieEntity>>> discoverMovies(String genre, int page) =>
       safeCall(() async {
         final response = (await _source.discoverMovies(genre, page)).json;
-        if (response['status'] != 'ok')
+        if (response['status'] != 'ok') {
           throw const FormatException('Invalid movie response');
+        }
         final data = response['data'] as Map<String, dynamic>?;
         final movies = data?['movies'] as List<dynamic>? ?? [];
         return movies.map((item) {

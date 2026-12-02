@@ -8,8 +8,13 @@ import '../../../domain/entities/profile_movie_entity.dart';
 
 class ProfileMoviesGrid extends StatelessWidget {
   final Resources<List<ProfileMovieEntity>> resource;
+  final VoidCallback? onMovieReturned;
 
-  const ProfileMoviesGrid({super.key, required this.resource});
+  const ProfileMoviesGrid({
+    super.key,
+    required this.resource,
+    this.onMovieReturned,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,11 +49,14 @@ class ProfileMoviesGrid extends StatelessWidget {
         final movie = movies[index];
         return MovieCard(
           movie: movie.toMovieEntity(),
-          onTap: () => Navigator.pushNamed(
-            context,
-            Routes.movieDetails,
-            arguments: movie.movieId,
-          ),
+          onTap: () async {
+            await Navigator.pushNamed(
+              context,
+              Routes.movieDetails,
+              arguments: movie.movieId,
+            );
+            onMovieReturned?.call();
+          },
         );
       },
     );

@@ -83,6 +83,8 @@ class _ProfilePageState extends State<ProfilePage> {
                     resource: state.selectedTab == ProfileTab.watchList
                         ? state.watchListResource
                         : state.historyResource,
+                    onMovieReturned: () =>
+                        _cubit.doAction(const RefreshProfileMoviesAction()),
                   ),
                 ),
               ),

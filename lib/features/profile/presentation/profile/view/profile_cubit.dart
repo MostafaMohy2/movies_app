@@ -30,6 +30,8 @@ class ProfileCubit
     switch (action) {
       case LoadProfileDataAction():
         await _loadAll();
+      case RefreshProfileMoviesAction():
+        await Future.wait([_loadWatchList(), _loadHistory()]);
       case SelectProfileTabAction(:final tab):
         emit(state.copyWith(selectedTab: tab));
       case ApplyUpdatedProfileAction(:final profile):

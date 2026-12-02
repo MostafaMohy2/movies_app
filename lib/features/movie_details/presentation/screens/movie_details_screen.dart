@@ -70,7 +70,18 @@ class _MovieDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: BlocBuilder<MovieDetailsCubit, MovieDetailsState>(
+      body: BlocConsumer<MovieDetailsCubit, MovieDetailsState>(
+        listenWhen: (prev, curr) =>
+            curr.bookmarkError != null &&
+            curr.bookmarkError != prev.bookmarkError,
+        listener: (context, state) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.bookmarkError!),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        },
         builder: (context, state) {
           final details = state.detailsResource;
           return switch (details.status) {

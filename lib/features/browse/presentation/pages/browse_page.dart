@@ -129,7 +129,7 @@ class _BrowsePageState extends State<BrowsePage>
   Widget content(BuildContext context, BrowseState state) {
     final l = AppLocalizations.of(context)!;
     if (state.movies.isLoading || state.movies.isInitial) return skeleton();
-    if (state.movies.isError)
+    if (state.movies.isError) {
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -142,12 +142,14 @@ class _BrowsePageState extends State<BrowsePage>
           ],
         ),
       );
+    }
     final movies = state.movies.data ?? [];
     if (movies.isEmpty) return Center(child: Text(l.noMoviesFound));
     return NotificationListener<ScrollNotification>(
       onNotification: (n) {
-        if (n.metrics.extentAfter < 300 && !state.moreFailed)
+        if (n.metrics.extentAfter < 300 && !state.moreFailed) {
           cubit.doAction(LoadMore());
+        }
         return false;
       },
       child: LayoutBuilder(

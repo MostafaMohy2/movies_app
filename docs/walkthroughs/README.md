@@ -13,3 +13,4 @@ One-line chronological index of completed features, fixes, and significant refac
 - 2026-12-01: Search navigation, pagination and DI (2026-12-01_search-integration.md).
 - `2026-12-01` — [Clean up search branch routing and loading](2026-12-01_search-branch-cleanup.md)
 - `2026-12-01` — [Merge search and browse](2026-12-01_merge-search-browse.md)
+- `2026-12-02` — [Fix history-to-watchlist sync, browse lints, and write README](2026-12-02_history-watchlist-sync-and-readme.md)

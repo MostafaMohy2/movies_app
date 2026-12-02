@@ -94,7 +94,7 @@ class MovieDetailsCubit extends Cubit<MovieDetailsState> {
     if (details == null) return;
 
     final previous = state.isBookmarked;
-    emit(state.copyWith(isBookmarked: !previous));
+    emit(state.copyWith(isBookmarked: !previous, clearBookmarkError: true));
 
     final result = await _toggleWatchListUseCase(_toProfileMovie(details));
     switch (result) {
@@ -104,8 +104,8 @@ class MovieDetailsCubit extends Cubit<MovieDetailsState> {
         }
       case Success<bool>():
         break;
-      case Failure<bool>():
-        emit(state.copyWith(isBookmarked: previous));
+      case Failure<bool>(:final message):
+        emit(state.copyWith(isBookmarked: previous, bookmarkError: message));
     }
   }
 

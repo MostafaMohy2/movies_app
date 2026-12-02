@@ -104,8 +104,9 @@ class BrowseCubit
     if (state.movies.isLoading ||
         !state.movies.isSuccess ||
         state.loadingMore ||
-        !state.hasMore)
+        !state.hasMore) {
       return;
+    }
     final previous = state;
     final request = _requestId;
     emit(state.copyWith(loadingMore: true, moreFailed: false));

@@ -42,6 +42,10 @@ class LoadProfileDataAction extends ProfileAction {
   const LoadProfileDataAction();
 }
 
+class RefreshProfileMoviesAction extends ProfileAction {
+  const RefreshProfileMoviesAction();
+}
+
 class SelectProfileTabAction extends ProfileAction {
   final ProfileTab tab;
 

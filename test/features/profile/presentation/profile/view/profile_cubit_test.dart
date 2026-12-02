@@ -145,5 +145,21 @@ void main() {
         expect(cubit.state.profileResource.data?.name, 'Updated Name');
       },
     );
+
+    test(
+      'refreshProfileMoviesAction reloads watchList and history without calling getProfile',
+      () async {
+        when(
+          () => mockGetWatchList(),
+        ).thenAnswer((_) async => Success(tMovies));
+        when(() => mockGetHistory()).thenAnswer((_) async => Success(tMovies));
+
+        await cubit.doAction(const RefreshProfileMoviesAction());
+
+        expect(cubit.state.watchListResource.data?.length, 1);
+        expect(cubit.state.historyResource.data?.length, 1);
+        verifyNever(() => mockGetProfile());
+      },
+    );
   });
 }
