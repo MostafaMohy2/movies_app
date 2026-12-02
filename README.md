@@ -48,8 +48,7 @@ lib/
     ├── home/
     ├── movie_details/
     ├── onboarding/
-    ├── profile/
-    └── search/
+    └── profile/
 ```
 
 ## Getting Started
@@ -74,6 +73,12 @@ flutter gen-l10n
 # 4. Run the app
 flutter run
 ```
+
+## Demo Video
+
+
+https://github.com/user-attachments/assets/f5fa1ba4-0ae8-4b96-a985-64792e03b1cd
+
 
 ## Verification
 
